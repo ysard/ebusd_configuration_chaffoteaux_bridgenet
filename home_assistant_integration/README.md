@@ -69,7 +69,7 @@ Without this, the range is deduced from the type of data (-32767;32767 for the S
 `widgets_and_automations.yaml` of this repository, at the section `homeassistant/customize`.
 
 
-## Error codes from the boiler
+## Read the error codes from the boiler
 
 As you will see in the yaml file,
 the integration uses a basic sensor that is updated with a human readable text via an automation.

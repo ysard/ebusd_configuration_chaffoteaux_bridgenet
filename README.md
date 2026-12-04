@@ -24,7 +24,7 @@ Any help in filling in the gaps is **VERY** welcome.
    - [:bank: Donations](#bank-donations)
    - [Official documentation](#official-documentation)
    - [How to install it ?](#how-to-install-it-)
-   - [How to install Home Assistant integration ?](#how-to-install-home-assistant-integration-)
+   - [How to install the Home Assistant integration ?](#how-to-install-the-home-assistant-integration-)
    - [How to use it ?](#how-to-use-it-)
    - [Protocol description](#protocol-description)
      - [Primary & secondary command bytes (PBSB)](#primary--secondary-command-bytes-pbsb)
@@ -37,7 +37,7 @@ Any help in filling in the gaps is **VERY** welcome.
      - [Packet sniffing](#packet-sniffing)
      - [Cumulated errors & flags discovery](#cumulated-errors--flags-discovery)
      - [Discovering error codes](#discovering-error-codes)
-     - [Home Assistant integration](#home-assistant-integration)
+     - [Read the error codes in the Home Assistant integration](#read-the-error-codes-in-the-home-assistant-integration)
      - [FAQ : Well known errors about errors](#faq--well-known-errors-about-errors)
      - [Full error codes for Mira C Green](#full-error-codes-for-mira-c-green)
    - [Tools](#tools)
@@ -100,10 +100,17 @@ Monitor unknown messages:
     watch -n 3 -d ./build/src/tools/ebusctl grab result
 
 
-## How to install Home Assistant integration ?
+## How to install the Home Assistant integration ?
 
 See the Readme here: [./home_assistant_integration/](./home_assistant_integration/).
 
+---
+
+> [!WARNING]
+> From here on, you'll find a description of the protocol as well as the reverse engineering methods used.
+> This is NOT useful for most people who simply want an “install and use” procedure.
+
+---
 
 ## How to use it ?
 
@@ -472,10 +479,9 @@ Trigger missing ambient probe errors for z4 + z5 + z6 + z3 + z2 + z1 via the pre
 See: [Bruteforce the errors to discover their corresponding codes](#bruteforce-the-errors-to-discover-their-corresponding-codes).
 
 
-### Home Assistant integration
+### Read the error codes in the Home Assistant integration
 
-See the Readme here: [./home_assistant_integration/](./home_assistant_integration/).
-
+See the Readme [here](./home_assistant_integration#read-the-error-codes-from-the-boiler).
 
 ### FAQ : Well known errors about errors
 
