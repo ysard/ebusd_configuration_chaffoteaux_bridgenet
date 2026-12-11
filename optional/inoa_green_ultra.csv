@@ -1,0 +1,5 @@
+# Optional Inoa Green Ultra additions; load alongside mira_c_green.csv and _templates.csv.
+# type (r[1-9];w;u),circuit,name,comment,QQ,ZZ,PBSB,ID,field1,part (m/s),type / templates,divider / values,unit,comment,field2,part (m/s),type / templates,divider / values,unit,comment,field3,part (m/s),type / templates,divider / values,unit,comment,field4,part (m/s),type / templates,divider / values,unit,comment,field5,part (m/s),type / templates,divider / values,unit,comment,field6,part (m/s),type / templates,divider / values,unit,comment,field7,part (m/s),type / templates,divider / values,unit,comment
+r,boiler,hours_pump_on,Pump operating hours (Ariston mapping),,3c,2000,42d2,,s,IGN:1,,,,,s,UIN,,h,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+r,boiler,hours_burner_on_DHW,DHW burner operating hours (Ariston mapping),,3c,2000,4cd1,,s,IGN:1,,,,,s,UIN,,h,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+r,boiler,flame_power_kw,Boiler flame power,,3c,2000,6847,,s,IGN:1,,,,,s,UIN,10,kW,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
