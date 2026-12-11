@@ -4,6 +4,13 @@ using the BridgeNet/eBus2 protocol (Elco, Ariston, etc.).
 
 The messages supported are explicit read/write & those broadcast by the boiler.
 
+An initial **read-only** profile for the **Inoa Green Ultra 25** is available in
+[inoa_green_ultra.csv](./inoa_green_ultra.csv). Load it instead of the Mira
+profile, alongside `_templates.csv`. See the [Inoa notes](./docs/inoa_green_ultra.md)
+for observed registers, model-specific temperature-range labels and validation
+limits (hardware observations used ESP-eBUS INTERNAL; live ebusd validation is
+still pending). The existing Mira profile is unchanged.
+
 The goal is to achieve complete control of the device on solutions like Home Assistant:
 
 ![](./home_assistant_integration/assets/ha_global_screenshot.webp)
