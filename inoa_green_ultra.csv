@@ -1,0 +1,38 @@
+# Chaffoteaux Inoa Green Ultra 25 - initial read-only profile
+# Load instead of mira_c_green.csv; use the shared _templates.csv.
+# No automatic polling. Hardware observations and limits: docs/inoa_green_ultra.md
+# Four optional write definitions are commented out below; read-only by default.
+# type (r[1-9];w;u),circuit,name,comment,QQ,ZZ,PBSB,ID,field1,part (m/s),type / templates,divider / values,unit,comment,field2,part (m/s),type / templates,divider / values,unit,comment
+r,boiler,heating_flame,Heating in progress,,3c,2000,0c19,,s,IGN:1,,,,onoff,s,onoff,,,
+r,boiler,flame_active,Flame active,,3c,2000,0e11,,s,IGN:1,,,,onoff,s,onoff,,,
+r,boiler,ignition_cycles,Number of ignition cycles,,3c,2000,42d8,,s,IGN:1,,,,,s,UIN,,,
+r,dhw,dhw_status,DHW heating status,,3c,2000,0220,,s,IGN:1,,,,onoff,s,onoff,,,
+r,dhw,dhw_target_temp,DHW target temp,,3c,2000,6126,,s,IGN:1,,,,,s,SIN,10,°C,
+r,dhw,dhw_comfort_mode_status_w,DHW comfort mode,,3c,2000,c028,,s,IGN:1,,,,dhw_comfort_mode,s,dhw_comfort_mode,,,
+r,boiler,heating_status,Heating status,,3c,2000,0120,,s,IGN:1,,,,onoff,s,onoff,,,
+r,boiler,sra_status,SRA status,,3c,2000,0520,,s,IGN:1,,,,onoff,s,onoff,,,
+r,boiler,water_temp_out,Water departure temp,,3c,2000,6810,,s,IGN:1,,,,,s,SIN,10,°C,
+r,boiler,water_temp_in,Water return temp,,3c,2000,6910,,s,IGN:1,,,,,s,SIN,10,°C,
+r,boiler,z1_heating_activation,Z1 Activation of the heating,,3c,2000,1919,,s,IGN:1,,,,onoff,s,onoff,,,
+r,boiler,z1_water_max_temp,Z1 Max water temp,,3c,2000,6071,,s,IGN:1,,,,,s,SIN,10,°C,
+r,boiler,z1_water_min_temp,Z1 Min water temp,,3c,2000,6171,,s,IGN:1,,,,,s,SIN,10,°C,
+r,boiler,z1_target_temp,Z1 Target computed temp,,3c,2000,6197,,s,IGN:1,,,,,s,SIN,10,°C,
+r,boiler,z1_fixed_temp,Z1 Fixed temp,,3c,2000,6571,,s,IGN:1,,,,,s,SIN,10,°C,
+r,boiler,z1_thermoreg_type,Z1 Thermoregulation type,,3c,2000,c079,,s,IGN:1,,,,thermoreg_type,s,thermoreg_type,,,
+r,boiler,z1_thermoreg_offset,Z1 Thermoregulation offset,,3c,2000,6471,,s,IGN:1,,,,,s,SIN,10,°C,
+r,boiler,z1_room_temp_infl,Z1 Room temp influence,,3c,2000,c279,,s,IGN:1,,,,,s,UCH,,,
+r,boiler,z1_thermoreg_slope,Z1 Thermoregulation slope,,3c,2000,6a71,,s,IGN:1,,,,,s,UIN,100,,
+# Z2 is a readable configuration slot; no physical second zone was tested.
+r,boiler,z2_heat_temp_range,Z2 Temp range (low/high),,3c,2000,0082,,s,IGN:1,,,,,s,UCH,0=low;1=high,,
+# Z1 range: only its first broadcast value is decoded; subsequent registers are not assumed.
+b,boiler,z1_heat_temp_range,Z1 Temp range (low/high),37,fe,2020,0081,,m,UCH,0=low;1=high,,,,,,,,
+# Optional writes - DISABLED. Actual boiler writes and native ebusd use remain unvalidated.
+# Enable individually only after reading docs/inoa_green_ultra.md#optional-readwrite-controls-disabled-by-default
+# Local client limits only (not enforced by these CSV lines): Z1 35-80 C; DHW 40-60 C.
+# General heating permission only; not Z1 demand or thermostat emulation (1919 stays read-only).
+#w,boiler,heating_status,Heating status,,fe,2020,0120,,s,onoff,,,,,,,,,
+# Z1 fixed flow setpoint; not the maximum installation limit at 6071.
+#w,boiler,z1_fixed_temp,Z1 Fixed temp,,fe,2020,6571,,s,SIN,10,°C,,,,,,,
+#w,dhw,dhw_target_temp,DHW target temp,,fe,2020,6126,,s,SIN,10,°C,,,,,,,
+# Comfort modes: 0=off; 1=delayed_on; 2=always_on (shared template).
+#w,dhw,dhw_comfort_mode_status_w,DHW comfort mode,,fe,2020,c028,,s,dhw_comfort_mode,,,,,,,,,
