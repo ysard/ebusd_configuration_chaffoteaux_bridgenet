@@ -1,6 +1,7 @@
 # Chaffoteaux Inoa Green Ultra 25 - initial read-only profile
 # Load instead of mira_c_green.csv; use the shared _templates.csv.
 # No automatic polling. Hardware observations and limits: docs/inoa_green_ultra.md
+# Four optional write definitions are commented out below; read-only by default.
 # type (r[1-9];w;u),circuit,name,comment,QQ,ZZ,PBSB,ID,field1,part (m/s),type / templates,divider / values,unit,comment,field2,part (m/s),type / templates,divider / values,unit,comment
 r,boiler,heating_flame,Heating in progress,,3c,2000,0c19,,s,IGN:1,,,,onoff,s,onoff,,,
 r,boiler,flame_active,Flame active,,3c,2000,0e11,,s,IGN:1,,,,onoff,s,onoff,,,
@@ -25,3 +26,13 @@ r,boiler,z1_thermoreg_slope,Z1 Thermoregulation slope,,3c,2000,6a71,,s,IGN:1,,,,
 r,boiler,z2_heat_temp_range,Z2 Temp range (low/high),,3c,2000,0082,,s,IGN:1,,,,,s,UCH,0=low;1=high,,
 # Z1 range: only its first broadcast value is decoded; subsequent registers are not assumed.
 b,boiler,z1_heat_temp_range,Z1 Temp range (low/high),37,fe,2020,0081,,m,UCH,0=low;1=high,,,,,,,,
+# Optional writes - DISABLED. Actual boiler writes and native ebusd use remain unvalidated.
+# Enable individually only after reading docs/inoa_green_ultra.md#optional-readwrite-controls-disabled-by-default
+# Local client limits only (not enforced by these CSV lines): Z1 35-80 C; DHW 40-60 C.
+# General heating permission only; not Z1 demand or thermostat emulation (1919 stays read-only).
+#w,boiler,heating_status,Heating status,,fe,2020,0120,,s,onoff,,,,,,,,,
+# Z1 fixed flow setpoint; not the maximum installation limit at 6071.
+#w,boiler,z1_fixed_temp,Z1 Fixed temp,,fe,2020,6571,,s,SIN,10,°C,,,,,,,
+#w,dhw,dhw_target_temp,DHW target temp,,fe,2020,6126,,s,SIN,10,°C,,,,,,,
+# Comfort modes: 0=off; 1=delayed_on; 2=always_on (shared template).
+#w,dhw,dhw_comfort_mode_status_w,DHW comfort mode,,fe,2020,c028,,s,dhw_comfort_mode,,,,,,,,,
