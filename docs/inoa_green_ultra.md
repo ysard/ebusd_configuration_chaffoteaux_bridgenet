@@ -1,6 +1,7 @@
 # Chaffoteaux Inoa Green Ultra
 
-Initial **read-only** profile for an Inoa Green Ultra 25. This is a separate
+Initial **read-only by default** profile for an Inoa Green Ultra 25, with four
+optional write definitions supplied as **comments**, not active commands. This is a separate
 configuration, not a claim that every Green Ultra model behaves identically.
 It follows the model-specific approach suggested in [PR #15](https://github.com/ysard/ebusd_configuration_chaffoteaux_bridgenet/pull/15).
 
@@ -14,8 +15,8 @@ Point `--configpath` at that directory as described in the main
 [installation instructions](../README.md#how-to-install-it-).
 
 The profile has 20 explicit `3c/2000` read definitions and one passive `37/fe/2020`
-definition. There are no setting writes, thermostat emulation messages, reset
-commands or automatic polling priorities. A plain `r` is an on-demand read;
+definition. There are no **active** setting writes, thermostat emulation messages,
+reset commands or automatic polling priorities. A plain `r` is an on-demand read;
 `b` only recognizes received updates. Start with individual reads, for example:
 
 ```sh
@@ -24,7 +25,7 @@ ebusctl read -f -c boiler z1_heating_activation
 ebusctl read -f -c dhw dhw_target_temp
 ```
 
-The absence of writes in this file is not a global transmit lock: ebusd can
+Leaving all `#w` lines commented is not a global transmit lock: ebusd can
 still send read requests and expose other interfaces. Existing automations and
 polling clients are outside this profile's scope.
 
@@ -103,6 +104,57 @@ layouts. A message beginning with another ID will not refresh this definition,
 even if `0081` occurs later. Cached absence is not evidence that the option is
 unsupported. No unsupported explicit Z1 range query is added.
 
+## Optional read/write controls (disabled by default)
+
+Four `#w` definitions at the end of the CSV document the limited read/write
+configuration prepared locally. They use the existing read names and the write
+layouts from the upstream Mira profile. The corresponding reads stay active;
+the writes are ignored by ebusd until their leading `#` is deliberately removed.
+Loading the file unchanged therefore **does not enable these writes**.
+
+| Register | Circuit / name | Encoding | Values / locally selected client limits |
+| --- | --- | --- | --- |
+| `0120` | `boiler / heating_status` | `onoff` (`UCH`), one byte | `0=off;1=on` |
+| `6571` | `boiler / z1_fixed_temp` | `SIN`, little-endian, divisor 10 | 35–80 °C on the observed high-temperature installation |
+| `6126` | `dhw / dhw_target_temp` | `SIN`, little-endian, divisor 10 | 40–60 °C, deliberately restricted locally |
+| `c028` | `dhw / dhw_comfort_mode_status_w` | `dhw_comfort_mode` (`UCH`), one byte | `0=off;1=delayed_on;2=always_on` |
+
+All four use destination `fe` and operation `2020`, matching the local INTERNAL
+write prefixes and upstream ebusd definitions. Unlike an explicit read reply,
+the write value has **no leading `01` status byte**. For temperature writes,
+60 °C encodes as `5802`; boolean and comfort values use a single byte. ebusd
+builds the message from the definition: these examples describe value encoding,
+not complete wire frames.
+
+Important distinctions:
+
+- `0120` changes the general heating permission. It does not replace the room
+  thermostat or force a Z1 demand. Register `1919` remains read-only here.
+- `6571` is the fixed flow-temperature setpoint, not `6071` (the installation's
+  maximum flow-temperature limit). Its effect depends on the native regulation
+  mode; enabling it does not change `c079`, SRA, the pump or the thermostat.
+- The temperature limits above were chosen for the tested installation/client.
+  They are **not universal limits**, and the two `SIN` CSV definitions **do not
+  enforce them**. Before enabling a write, check the installed temperature range,
+  read `6071`/`6171`, and enforce appropriate bounds in the sending client. The
+  observed high-temperature range must not be assumed on a low-temperature system.
+- Comfort mode 1 uses the boiler's own timing behavior; this contribution does
+  not define an external schedule or establish all timing semantics.
+
+To opt in, uncomment **only the individual `#w` lines needed**, leaving the
+explanatory comments and all other writes disabled, then reload/check the ebusd
+configuration. Do not remove comment markers from the whole file. No write to
+temperature-range selection, regulation mode or installation limits is provided.
+
+**Validation:** the local INTERNAL command configuration was evaluated, saved
+and reloaded, and read values were received. That checks the stored command
+configuration and read path, **not an actual boiler-setting write**. The four
+write actions and their native ebusd behavior remain unvalidated on the boiler;
+no new device operation was performed to prepare these commented examples.
+For any later deliberate write test, record the old value and require a fresh
+readback of the same register; successful dispatch alone is not confirmation.
+There is no automatic test write, retry loop or restore action in this profile.
+
 ## Deliberate exclusions
 
 - `4cd1`, `42d2`, `6847`: excluded pending independent identification of the
@@ -113,8 +165,8 @@ unsupported. No unsupported explicit Z1 range query is added.
   `3276.7 °C`. These are not useful temperatures to publish as measurements.
 - Model-specific error decoding, unknown settings and broad Mira broadcast
   layouts: not established for this model.
-- Setting writes: configuration upload/readback does not validate actual boiler
-  setting writes. The local read/write experiment is not included here.
+- Active setting writes: only the four disabled examples above are supplied.
+  Other writes, including `1919`, `6071` and `0081`/`0082`, are not provided.
 - Firmware images, credentials, installation backups, INTERNAL JSON conversion,
   MQTT discovery payloads and Home Assistant weather compensation: separate
   concerns, not part of this ebusd contribution.
