@@ -1,4 +1,5 @@
-Here you will find a configuration for the [ebusd demon](https://ebusd.eu/) adapted to the Chaffoteaux boilers Mira C Green, Serelia and Talia Green.
+Here you will find a configuration for the [ebusd demon](https://ebusd.eu/) adapted to the Chaffoteaux boilers
+Mira C Green, Serelia, Talia Green and Inoa Green Ultra.
 This configuration should also be compatible with other brands of the Ariston company
 using the BridgeNet/eBus2 protocol (Elco, Ariston, etc.).
 
@@ -92,6 +93,10 @@ Put the `.csv` files into a directory, then launch `ebusd` with `--configpath` a
 Example of command used to launch ebusd daemon:
 
     ebusd -d 192.168.1.65:3333 --latency=200000 --configpath=/path_to_your_config_files/ --enablehex --receivetimeout=100 --sendretries=2
+
+Optional Inoa Green Ultra reads are provided in [optional/inoa_green_ultra.csv](./optional/inoa_green_ultra.csv).
+It complements the Mira profile. For the Mira boiler, just delete or keep the `optional` repository
+outside the directory passed to `--configpath` (ebusd can load subdirectories).
 
 Logs will be generated into `/var/log/ebusd.log`.
 
@@ -237,7 +242,6 @@ Note: In case of multiple values, there is 1 value per zone (z1, z2, etc.).
 | external temp offset              | `7426`                                |                               | 249
 | room temp                         | `7118,7218,7318,7418,7518,7618,7718`  |                               |
 | heating in progress               | `0c19`                                |                               |
-| burner heat life time             | `4bd1`                                |                               | 810
 | **SAV Menu**                      |                                       |                               |
 | gas valve modulation type         | `????`                                |                               | 221
 | boiler type                       | `c428`                                |                               | 228
@@ -246,6 +250,11 @@ Note: In case of multiple values, there is 1 value per zone (z1, z2, etc.).
 | minimal power                     | `6429`                                |                               | 233
 | maximal power                     | `6329`                                |                               | 234
 | pressure monitoring device        | `c328`                                |                               | 247
+| burner hours in CH                | `4bd1`                                |                               | 810
+| burner hours in DHW               | `4cd1`                                |                               | 811
+| **Inoa Green Ultra specific**
+| boiler flame power                | `6847`                                |                               |
+| pump operating hours              | `42d2`                                |                               |
 | **Unknown**
 |                                   | `6047`                                |                               |
 |                                   | `6d26`                                |                               |
