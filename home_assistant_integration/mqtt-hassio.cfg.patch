@@ -1,5 +1,5 @@
 --- mqtt-hassio.cfg.orig	2026-01-19 06:55:32.944269700 +0100
-+++ mqtt-hassio.cfg	2026-10-23 23:40:43.056714800 +0200
++++ mqtt-hassio.cfg	2026-12-14 23:30:14.563856100 +0100
 @@ -102,14 +102,15 @@
  # include only messages having a priority less than or equal to the specified value.
  #filter-priority =
@@ -70,7 +70,7 @@
      sensor,pressure,measurement = bar$
      sensor,gas,measurement = gas*/min$
      sensor,humidity,measurement = humid*%%$
-@@ -351,14 +359,14 @@
+@@ -351,14 +358,14 @@
  # HA integration: this is the config topic payload for HA's MQTT discovery.
  definition-payload = {
    "unique_id":"%{TOPIC}_%FIELD",
@@ -87,7 +87,7 @@
  # the message value topic (if other than the default). If set here, it will be replaced by the "--mqtttopic"
  # configuration option only if that one contains at least one variable. If the the "--mqtttopic" configuration option
  # does not contain any variable, it is taken as prefix and can be used here as well.
-@@ -380,7 +388,7 @@
+@@ -380,7 +387,7 @@
    "unique_id":"%TOPIC",
    "device":%global_device,
    "state_topic":"%topic",
@@ -96,7 +96,7 @@
  
  # HA integration: boolean suffix for global parts
  global_boolean_suffix = ,
-@@ -397,6 +405,12 @@
+@@ -397,6 +404,12 @@
  #def_global-retain = 0
  
  # individual global running, version, signal, uptime, updatecheck, and scan config topic, payload, and retain setting.
