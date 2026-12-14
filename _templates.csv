@@ -1,6 +1,7 @@
 # template name,type / templates,divider / values,unit,comment
 onoff,UCH,0=off;1=on,,
 yesno,UCH,0=no;1=yes,,
+lowhigh,UCH,0=low;1=high,,
 dhw_comfort_mode,UCH,0=off;1=delayed_on;2=always_on,,
 thermoreg_type,UCH,0=fixed_temp;1=basic_on_off;2=room_temp_only;3=outdoor_temp_only;4=outdoor_and_room,,
 boiler_status,BCD:2,1=standby;2=heating;3=heating hot water;4=water tank;5=circulating;6=hot water post-circulation;18=heating plate exchanger;23=manual test;24=comfort;51=low water pressure;52=no flame;65=rebooting,,
