@@ -39,7 +39,7 @@
      number,power_factor, = power*%%
      number,power, = power|,kW$|,W$
      number,voltage, = volt|,V$
-@@ -182,13 +184,16 @@
+@@ -182,22 +184,27 @@
      number,pressure, = bar$
      number,gas, = gas*/min$
      number,humidity, = humid*%%$
@@ -56,8 +56,12 @@
      sensor,power_factor,measurement = power*%%
      sensor,power,measurement = power|,kW$|,W$
      sensor,voltage,measurement = volt|,V$
-@@ -198,6 +203,9 @@
-     sensor,yield,total_increasing = total*,Wh$
+     sensor,current,measurement = current,|currentvalue,|,A$
+     sensor,,measurement = integral|,°min$
+-    sensor,energy,total_increasing = energy|,Wh$
+-    sensor,yield,total_increasing = total*,Wh$
++    sensor,yield,total_increasing = total*,Wh$|total*,kWh$
++    sensor,energy,total_increasing = energy|,Wh$|,kWh$
      sensor,,total_increasing = hours|,h$
      sensor,,total_increasing = starts*,$
 +    sensor,,total_increasing = count*,$
