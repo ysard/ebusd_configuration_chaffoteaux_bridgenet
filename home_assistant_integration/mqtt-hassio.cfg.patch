@@ -60,13 +60,14 @@
      sensor,,measurement = integral|,°min$
 -    sensor,energy,total_increasing = energy|,Wh$
 -    sensor,yield,total_increasing = total*,Wh$
+-    sensor,,total_increasing = hours|,h$
 +    sensor,yield,total_increasing = total*,Wh$|total*,kWh$
 +    sensor,energy,total_increasing = energy|,Wh$|,kWh$
-     sensor,,total_increasing = hours|,h$
++    sensor,duration,total_increasing = hours|,h$
      sensor,,total_increasing = starts*,$
 +    sensor,,total_increasing = count*,$
-+    sensor,time,total_increasing = life_time|,min$
-+    sensor,time,measurement = boost_time|,s$
++    sensor,duration,total_increasing = life_time|,min$
++    sensor,duration,measurement = boost_time|,s$
      sensor,pressure,measurement = bar$
      sensor,gas,measurement = gas*/min$
      sensor,humidity,measurement = humid*%%$
