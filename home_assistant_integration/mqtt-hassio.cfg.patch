@@ -65,7 +65,6 @@
 +    sensor,energy,total_increasing = energy|,Wh$|,kWh$
 +    sensor,duration,total_increasing = hours|,h$
      sensor,,total_increasing = starts*,$
-+    sensor,,total_increasing = count*,$
 +    sensor,duration,total_increasing = life_time|,min$
 +    sensor,duration,measurement = boost_time|,s$
      sensor,pressure,measurement = bar$
