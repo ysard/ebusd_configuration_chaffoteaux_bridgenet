@@ -301,11 +301,12 @@ Thanks to @iamberni for [extended validation](https://github.com/wrongisthenewri
 ## Protocol of Timer programs
 
 - packets are emitted every minute
-- there are 14 different packets
+- there are 14 different packets (2 per day of the week)
 - the rotation of packets occurs every 14 minutes
-- the usable field is alternated every minute
-- there are 2 different fields per program
-- each usable field is composed of 24 nibbles/quartet, so 12 bytes, it covers 12 hours with a precision of 30 min
+- there are 3 different fields per packet : The ID: (period + target), the program itself
+- each program field is composed of 24 nibbles/quartet, so 12 bytes, it covers 12 hours with a precision of 30 min
+- each nibble holds the heating power config (5 = comfort, 0 = reduced/off)
+
 
 Packets dump (packets are ordered by reception time):
 
@@ -340,6 +341,19 @@ Default prog
 000000000000004055150000    => ???
 000000000000000000000000    => no heating
 ```
+
+EDIT (dec 2026): Thanks to @gatisvil, the 2 first bytes are fully decoded now, as the meaning of the 2 bits per 30 minutes;
+See [here](https://github.com/gatisvil/nimbus-flex-ebusd/blob/main/docs/protocol-notes.md#2051--weekly-time-program)
+
+ID: composed of 2 bytes: `[period][target]`:
+
+- `period = (day_part << 4) | day`
+
+  - `day`: `0 = Sunday, …, 6 = Saturday`
+  - `day_part`: `0 = 00:00–11:59, 1 = 12:00–23:59`
+
+- `target`: `01=Z1, ..., 07=DHW, 0f=buffer`
+
 
 ## Protocol for the errors
 
