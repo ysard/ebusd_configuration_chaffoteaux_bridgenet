@@ -89,7 +89,7 @@ automation dhw_comfort_mode:
   - alias: "Set DHW comfort mode selector"
     trigger:
       platform: mqtt
-      topic: "ebusd/dhw/dhw_comfort_mode_status_w"
+      topic: "ebusd/dhw/dhw_comfort_mode_status"
       # entity_id: input_select.dhw_comfort_mode
     action:
       service: input_select.select_option
@@ -114,7 +114,7 @@ automation dhw_comfort_mode:
     action:
       service: mqtt.publish
       data:
-        topic: "ebusd/dhw/dhw_comfort_mode_status_w/set"
+        topic: "ebusd/dhw/dhw_comfort_mode_status/set"
         payload: >
           {% set display_to_opt_map = {
             'Off': 'off',

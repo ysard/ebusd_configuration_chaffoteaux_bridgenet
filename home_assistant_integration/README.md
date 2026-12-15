@@ -85,7 +85,7 @@ Result:
 
 ## Specific widgets
 
-For multiple choice inputs such as `z1_thermoreg_type` and `dhw_comfort_mode_status_w`,
+For multiple choice inputs such as `z1_thermoreg_type` and `dhw_comfort_mode_status`,
 you will need to add to the `~/.homeassistant/configuration.yaml` file (or in separate files to include)
 the code proposed in the file `./home_assistant_integration/widgets_and_automations.yaml`.
 
