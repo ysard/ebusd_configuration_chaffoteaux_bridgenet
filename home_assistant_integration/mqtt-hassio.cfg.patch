@@ -1,5 +1,5 @@
 --- mqtt-hassio.cfg.orig	2026-01-19 06:55:32.944269700 +0100
-+++ mqtt-hassio.cfg	2026-12-14 23:30:14.563856100 +0100
++++ mqtt-hassio.cfg	2026-12-16 19:36:45.298041000 +0100
 @@ -102,14 +102,15 @@
  # include only messages having a priority less than or equal to the specified value.
  #filter-priority =
@@ -15,7 +15,7 @@
 +filter-name = status|temp|count|mode|curve|z1|dhw|heat|time
  # exclude messages having the specified name (partial match, alternatives and wildcard supported).
 -#filter-non-name =
-+filter-non-name = ^heat_request_|^hot_water_target_temp_|^thermoregulation_|^heat_temp_ranges_|^dump_zones_|^timer_prog_|^boiler_life_time$
++filter-non-name = ^heat_request_|^hot_water_target_temp_|^thermoregulation_|^heat_temp_ranges_|^dump_zones_|^timer_prog_|^boiler_life_time|burner_hours_in|z2|z3|z4|z5|z6|z7
  # include only messages having the specified level (partial match, alternatives and wildcard supported).
  # Note: This is a filter on top of the messages already filtered implicitly for the ebusd "mqtt" user (if any).
  # Note: Since the empty string matches all levels, an explicit check for empty string (with "^$") needs to be used for
@@ -70,13 +70,12 @@
      sensor,pressure,measurement = bar$
      sensor,gas,measurement = gas*/min$
      sensor,humidity,measurement = humid*%%$
-@@ -351,14 +358,14 @@
+@@ -351,14 +358,13 @@
  # HA integration: this is the config topic payload for HA's MQTT discovery.
  definition-payload = {
    "unique_id":"%{TOPIC}_%FIELD",
 -  "name":"%name %fieldnamemult",
 +  "name":"%messagecomment %comment",
-+  "friendly_name":"%messagecomment %comment",
    "device":%circuit_part,
    "value_template":"{{value_json[\"%field\"].value}}",
    "state_topic":"%topic"%field_payload
@@ -87,7 +86,7 @@
  # the message value topic (if other than the default). If set here, it will be replaced by the "--mqtttopic"
  # configuration option only if that one contains at least one variable. If the the "--mqtttopic" configuration option
  # does not contain any variable, it is taken as prefix and can be used here as well.
-@@ -380,7 +387,7 @@
+@@ -380,7 +386,7 @@
    "unique_id":"%TOPIC",
    "device":%global_device,
    "state_topic":"%topic",
@@ -96,7 +95,7 @@
  
  # HA integration: boolean suffix for global parts
  global_boolean_suffix = ,
-@@ -397,6 +404,12 @@
+@@ -397,6 +403,12 @@
  #def_global-retain = 0
  
  # individual global running, version, signal, uptime, updatecheck, and scan config topic, payload, and retain setting.
