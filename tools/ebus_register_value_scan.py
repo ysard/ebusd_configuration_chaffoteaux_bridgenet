@@ -33,16 +33,24 @@ The values are interpreted as unsigned integers.
 Usage:
 
     ./ebus_register_value_scan.py --start 0x1000 --end 0x7000 --delay 0 2> errors.txt
+
+Note:
+    The script uses an internal database (registers_db.json) to:
+        - avoid querying registers known to be non-functional
+        - query multiple registers with a single command
+    This reduces the query time by a factor of 4.
 """
 
 import argparse
 import json
+import itertools as it
 
 # import shlex
 import subprocess
 import sys
 import time
 from pathlib import Path
+from struct import unpack
 
 DEFAULT_EBUSCTL = "~/ebusd/src/tools/ebusctl"
 DEFAULT_LOG = "register_value_scan.json"
@@ -52,7 +60,10 @@ NOT_WANTED_REGISTERS = {"0291", "0391", "0491", "0591", "0691", "0791", "0081", 
 type Numeric = int | float
 
 
-def parse_hex_output(output: str) -> int:
+
+def parse_hex_output(
+    output: str, formatter: str = None
+) -> tuple[int, int] | tuple[tuple[int], int]:
     """Decode an ebusctl response and return the little-endian value
 
     Expected response format: `length byte, ignored byte, little-endian value`
@@ -63,8 +74,19 @@ def parse_hex_output(output: str) -> int:
 
     .. warning:: For now only values of more than 1 byte are expected.
         Responses such as `0100` are not considered as valid registers.
+
+    :param formatter: Speed-up the unpacking process
+        if the structure of the data is known. Used for runs greater than 1.
+    :return: One value or multiple values if the formatter specify them;
+        + the number of data bytes processed.
     """
     compact = output.strip().lower()
+
+    if formatter:
+        raw = bytes.fromhex(compact)
+        length, bytemask, *values = unpack(formatter, raw)
+        return values, length - 1
+
     if not compact or len(compact) % 2:
         raise ValueError(f"Invalid hexadecimal response: {output!r}")
 
@@ -88,16 +110,67 @@ def parse_hex_output(output: str) -> int:
 
     # Nb of values expected in the payload
     # bytemask = bytemask.bit_count()
+    return int.from_bytes(value_bytes, byteorder="little", signed=False), length - 1
 
-    return int.from_bytes(value_bytes, byteorder="little", signed=False)
 
-
-def read_register(ebusctl: str, address: int, timeout: Numeric, retry: int = 3) -> int:
-    """Read an address and return its integer value, or throw an exception
+def read_registers(
+    ebusctl: str,
+    addresses: tuple[int],
+    timeout: Numeric,
+    db_registers={},
+    retry: int = 3,
+) -> dict[int, int]:
+    """Read addresses and return its integer value, or throw an exception
 
     ebusctl command used: `ebusctl hex 3c200002<address>`
+
+    :return: Dictionary of addresses as keys, values as values.
     """
-    command = f"{ebusctl} hex 3c200002{address:04x}"
+    # do not interrogate not working registers
+    non_working_registers = {k for k, v in db_registers.items() if v is None}
+    addresses = set(addresses) - non_working_registers
+
+    if len(addresses & db_registers.keys()) != len(addresses):
+        # not all addresses are known: fallback
+        results = {}
+        for addr in sorted(addresses):
+            command = f"{ebusctl} hex 3c200002{addr:04x}"
+
+            try:
+                value, processed_bytes = parse_hex_output(ebus_cmd(command, timeout))
+                results[addr] = value
+                db_registers[addr] = processed_bytes
+            except ValueError as exc:
+                print(f"\n  Error {addr:04x}: {exc}", file=sys.stderr)
+                db_registers[addr] = None
+                # TODO handle global error counter;
+
+        return results
+
+    # Query all addresses in the same command
+    addresses = sorted(addresses)
+    addresses_str = "".join([f"{addr:04x}" for addr in addresses])
+    command = f"{ebusctl} hex 3c2000{len(addresses) * 2:02}{addresses_str}"
+
+    formatters = {
+        1: "B",
+        2: "H",
+        4: "L",
+        8: "Q",
+    }
+    # Build unpack formatter from database knowledge
+    # Always little-endian '<'
+    formatter = "<BB" + "".join(
+        [
+            formatters.get(db_registers[addr], f"{db_registers[addr]}s")
+            for addr in addresses
+        ]
+    )
+    values, _ = parse_hex_output(ebus_cmd(command, timeout), formatter)
+    return dict(zip(addresses, values))
+
+
+def ebus_cmd(command: str, timeout: Numeric, retry: int = 3):
 
     # Retry loop to handle bus errors
     while retry:
@@ -132,7 +205,7 @@ def read_register(ebusctl: str, address: int, timeout: Numeric, retry: int = 3) 
             continue
         break
 
-    return parse_hex_output(result.stdout)
+    return result.stdout
 
 
 def ask_bound(prompt: str) -> int:
@@ -216,32 +289,72 @@ def save_snapshot(path: str, snapshot: dict, candidates: dict, pass_number: int)
     )
 
 
+def save_db_registers(data: dict[int, int], path: str = DEFAULT_DB):
+    """Save addresses and expected bytes in their values to a JSON file
+
+    :Example:
+
+        {
+            "0000": null,
+            "0001": 1,
+            ...
+        }
+
+    .. seealso:: :meth:`load_db_registers`
+    """
+    formatted_data = {f"{addr:04x}": v for addr, v in data.items()}
+    Path(path).write_text(
+        json.dumps(formatted_data, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+
+
+def load_db_registers(path: str = DEFAULT_DB) -> dict[int, int]:
+    """Load addresses and expected bytes in their values from a JSON file
+
+    .. seealso:: :meth:`save_db_registers`
+    """
+    formatted_data = json.loads(Path(path).read_text())
+    return {int(addr, 16): v for addr, v in formatted_data.items()}
+
+
 def scan_range(
-    start: int, end: int, ebusctl: str, skip_registers: set, delay: Numeric, timeout: Numeric, previous=None
+    start: int,
+    end: int,
+    ebusctl: str,
+    skip_registers: set,
+    delay: Numeric,
+    timeout: Numeric,
+    previous=None,
 ) -> tuple[dict, int]:
     """Read the entire range (or the addresses specified in `previous`)"""
-    addresses = sorted(previous) if previous is not None else range(start, end + 1)
+    addresses = previous if previous is not None else range(start, end + 1)
     values = {}
     errors = 0
     total = len(addresses)
 
-    not_wanted_registers = skip_registers | NOT_WANTED_REGISTERS
+    not_wanted_registers = {
+        int(addr, 16) for addr in skip_registers | NOT_WANTED_REGISTERS
+    }
+    addresses = sorted(set(addresses) - not_wanted_registers)
 
-    for index, address in enumerate(addresses, 1):
-        if f"{address:04x}" in not_wanted_registers:
-            continue
+    # NOTE: for now placed here... reloaded before each run, written after
+    db_registers = load_db_registers()
 
+    chunk_size = 4
+    for index, addresses in enumerate(it.batched(addresses, chunk_size), 1):
         try:
-            values[address] = read_register(ebusctl, address, timeout)
+            values |= read_registers(ebusctl, addresses, timeout, db_registers)
         except (RuntimeError, ValueError, subprocess.SubprocessError, OSError) as exc:
             errors += 1
-            print(f"  Error {address:04x}: {exc}", file=sys.stderr)
+            fmt_addr = ",".join(f"{addr:04x}" for addr in addresses)
+            print(f"\n  Error {fmt_addr}: {exc}", file=sys.stderr)
 
         # Show progression
-        if index == total or index % 25 == 0:
-            percent = 100 * index / total if total else 100
+        if index == total or index % 5 == 0:
+            addresses_processed = min(total, index * chunk_size)
+            percent = 100 * addresses_processed / total if total else 100
             print(
-                f"\rReading: {index}/{total} ({percent:5.1f} %) "
+                f"\rReading: {addresses_processed}/{total} ({percent:5.1f} %) "
                 f"- valid: {len(values)} - errors: {errors}",
                 end="",
                 flush=True,
@@ -249,6 +362,10 @@ def scan_range(
 
         if delay:
             time.sleep(delay)
+
+        # print(db_registers, len(db_registers))
+
+    save_db_registers(db_registers)
 
     print()
     return values, errors
@@ -380,7 +497,7 @@ def main():
     parser.add_argument(
         "--skip",
         default=None,
-        help="File with 1 register per line. These registers will not be interrogated."
+        help="File with 1 register per line. These registers will not be interrogated.",
     )
     args = parser.parse_args()
 
