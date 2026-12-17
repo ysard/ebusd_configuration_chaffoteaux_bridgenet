@@ -210,14 +210,14 @@ def save_snapshot(path: str, snapshot: dict, candidates: dict, pass_number: int)
 
     data.append(payload)
 
-    Path(path).write_text(
+    path.write_text(
         json.dumps(data, indent=2, ensure_ascii=False),
         encoding="utf-8",
     )
 
 
 def scan_range(
-    start: int, end: int, ebusctl: str, delay: Numeric, timeout: Numeric, previous=None
+    start: int, end: int, ebusctl: str, skip_registers: set, delay: Numeric, timeout: Numeric, previous=None
 ) -> tuple[dict, int]:
     """Read the entire range (or the addresses specified in `previous`)"""
     addresses = sorted(previous) if previous is not None else range(start, end + 1)
@@ -225,7 +225,12 @@ def scan_range(
     errors = 0
     total = len(addresses)
 
+    not_wanted_registers = skip_registers | NOT_WANTED_REGISTERS
+
     for index, address in enumerate(addresses, 1):
+        if f"{address:04x}" in not_wanted_registers:
+            continue
+
         try:
             values[address] = read_register(ebusctl, address, timeout)
         except (RuntimeError, ValueError, subprocess.SubprocessError, OSError) as exc:
@@ -254,7 +259,7 @@ def search_loop(log, *scan_params):
     or that have simply been modified
 
     :param scan_params: Params expected by :meth:`scan_range`.
-        i.e. `start, end, ebusctl, delay, timeout`.
+        i.e. `start, end, ebusctl, skip_registers, delay, timeout`.
     """
 
     print("Run 1: Define the desired initial values.")
@@ -266,7 +271,6 @@ def search_loop(log, *scan_params):
         address: value
         for address, value in snapshot.items()
         if in_interval(value, initial_bounds)
-        and f"{address:04x}" not in NOT_WANTED_REGISTERS
     }
     pass_number = 1
     save_snapshot(log, snapshot, candidates, pass_number)
@@ -323,6 +327,23 @@ def search_loop(log, *scan_params):
     print(f"Results saved in: {log}")
 
 
+def load_registers(path: str) -> set:
+    """Get a set of registers stored in a text file (one per line)"""
+    if path is None:
+        return set()
+
+    path = Path(path)
+
+    # Check for an empty/new file
+    if not path.exists():
+        print(f"File <{path}> could not be loaded!", file=sys.stderr)
+        return set()
+
+    registers = set(path.read_text().split())
+    print(f"{len(registers)} registers loaded.")
+    return registers
+
+
 def main():
     """Entry point"""
     parser = argparse.ArgumentParser(
@@ -356,6 +377,11 @@ def main():
         "--timeout", type=float, default=5.0, help="Read timeout, in seconds"
     )
     parser.add_argument("--log", default=DEFAULT_LOG, help="JSON save state")
+    parser.add_argument(
+        "--skip",
+        default=None,
+        help="File with 1 register per line. These registers will not be interrogated."
+    )
     args = parser.parse_args()
 
     if not 0 <= args.start <= args.end <= 0xffff:
@@ -370,9 +396,12 @@ def main():
         f"  Range of addresses: 0x{args.start:04x} à 0x{args.end:04x} "
         f"(tot: {args.end - args.start + 1})"
     )
-    print(f"  ebusctl path: {args.ebusctl}\n")
+    print(f"  ebusctl path: {args.ebusctl}")
 
-    search_loop(args.log, args.start, args.end, args.ebusctl, args.delay, args.timeout)
+    skip_registers = load_registers(args.skip)
+    print()
+
+    search_loop(args.log, args.start, args.end, args.ebusctl, skip_registers, args.delay, args.timeout)
 
 
 if __name__ == "__main__":
