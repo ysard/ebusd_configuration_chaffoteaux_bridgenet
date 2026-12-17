@@ -361,7 +361,7 @@ def scan_range(
             percent = 100 * addresses_processed / total if total else 100
             print(
                 f"\rReading: {addresses_processed}/{total} ({percent:5.1f} %) "
-                f"- valid: {len(values)} - errors: {errors}",
+                f"- valid: {len(values)} - errors/invalid: {errors}",
                 end="",
                 flush=True,
             )
