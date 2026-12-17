@@ -85,7 +85,7 @@ def parse_hex_output(
 
     if formatter:
         raw = bytes.fromhex(compact)
-        length, bytemask, *values = unpack(formatter, raw)
+        length, _bytemask, *values = unpack(formatter, raw)
         return values, length - 1
 
     if not compact or len(compact) % 2:
@@ -99,7 +99,7 @@ def parse_hex_output(
     if len(raw) < 3:
         raise ValueError(f"Response too short (invalid register?): {output!r}")
 
-    length, bytemask, *value_bytes = raw
+    length, _bytemask, *value_bytes = raw
 
     if length < 1:
         raise ValueError(f"Invalid data length: {length}")
@@ -118,8 +118,7 @@ def read_registers(
     ebusctl: str,
     addresses: tuple[int],
     timeout: Numeric,
-    db_registers={},
-    retry: int = 3,
+    db_registers=None,
 ) -> dict[int, int]:
     """Read addresses and return its integer value, or throw an exception
 
@@ -128,6 +127,7 @@ def read_registers(
     :return: Dictionary of addresses as keys, values as values.
     """
     # do not interrogate not working registers
+    db_registers = db_registers or {}
     non_working_registers = {k for k, v in db_registers.items() if v is None}
     addresses = set(addresses) - non_working_registers
 
@@ -172,7 +172,7 @@ def read_registers(
 
 
 def ebus_cmd(command: str, timeout: Numeric, retry: int = 3):
-
+    """Execute an ebusctl command and return stdout"""
     # Retry loop to handle bus errors
     while retry:
         # Use shlex + shell=False
@@ -273,7 +273,7 @@ def save_snapshot(path: str, snapshot: dict, candidates: dict, pass_number: int)
     # Check for an empty/new file
     if path.exists() and path.stat().st_size > 0:
         try:
-            content = json.loads(path.read_text())
+            content = json.loads(path.read_text(encoding="utf-8"))
             if isinstance(content, list):
                 data = content
             else:
@@ -314,7 +314,7 @@ def load_db_registers(path: str = DEFAULT_DB) -> dict[int, int]:
 
     .. seealso:: :meth:`save_db_registers`
     """
-    formatted_data = json.loads(Path(path).read_text())
+    formatted_data = json.loads(Path(path).read_text(encoding="utf-8"))
     return {int(addr, 16): v for addr, v in formatted_data.items()}
 
 
@@ -457,7 +457,7 @@ def load_registers(path: str) -> set:
         print(f"File <{path}> could not be loaded!", file=sys.stderr)
         return set()
 
-    registers = set(path.read_text().split())
+    registers = set(path.read_text(encoding="utf-8").split())
     print(f"{len(registers)} registers loaded.")
     return registers
 
@@ -519,7 +519,15 @@ def main():
     skip_registers = load_registers(args.skip)
     print()
 
-    search_loop(args.log, args.start, args.end, args.ebusctl, skip_registers, args.delay, args.timeout)
+    search_loop(
+        args.log,
+        args.start,
+        args.end,
+        args.ebusctl,
+        skip_registers,
+        args.delay,
+        args.timeout
+    )
 
 
 if __name__ == "__main__":
