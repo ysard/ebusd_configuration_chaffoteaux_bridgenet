@@ -42,8 +42,7 @@ import json
 import subprocess
 import sys
 import time
-
-# from pathlib import Path
+from pathlib import Path
 
 DEFAULT_EBUSCTL = "~/ebusd/src/tools/ebusctl"
 DEFAULT_LOG = "register_value_scan.json"
@@ -180,7 +179,10 @@ def ask_yes_no(prompt: str, default: bool = True):
 
 
 def save_snapshot(path: str, snapshot: dict, candidates: dict, pass_number: int):
-    """Save the snapshot (not filtered) and candidates (filtered) into a JSON file"""
+    """Save the snapshot (not filtered) and candidates (filtered) into a JSON file
+
+    .. note:: The file is edited inplace if already present.
+    """
     payload = {
         "pass": pass_number,
         "candidates": {
@@ -191,14 +193,27 @@ def save_snapshot(path: str, snapshot: dict, candidates: dict, pass_number: int)
         },
     }
 
-    # Keep previous snapshots (TODO: not a regular json...)
-    with open(path, "a", encoding="utf-8") as f_d:
-        f_d.write(json.dumps(payload, indent=2, ensure_ascii=False) + "\n")
+    data = []
+    path = Path(path)
 
-    # Path(path).write_text(
-    #     json.dumps(payload, indent=2, ensure_ascii=False) + "\n",
-    #     encoding="utf-8",
-    # )
+    # Check for an empty/new file
+    if path.exists() and path.stat().st_size > 0:
+        try:
+            content = json.loads(path.read_text())
+            if isinstance(content, list):
+                data = content
+            else:
+                raise ValueError("JSON: root is not a list!")
+        except json.JSONDecodeError:
+            # Blank file or spaces
+            data = []
+
+    data.append(payload)
+
+    Path(path).write_text(
+        json.dumps(data, indent=2, ensure_ascii=False),
+        encoding="utf-8",
+    )
 
 
 def scan_range(
