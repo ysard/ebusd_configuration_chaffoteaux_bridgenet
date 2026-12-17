@@ -44,6 +44,7 @@ Any help in filling in the gaps is **VERY** welcome.
    - [Tools](#tools)
      - [Bruteforce the errors to discover their corresponding codes](#bruteforce-the-errors-to-discover-their-corresponding-codes)
      - [Finding registers](#finding-registers)
+     - [Finding registers (RW)](#finding-registers-rw)
    - [Handshake procedure](#handshake-procedure)
      - [Help request](#help-request)
    - [Other repositories & inspirations](#other-repositories--inspirations)
@@ -667,6 +668,90 @@ The CSV template string can be used as it is in the ebusd config file (`_templat
 
 
 ### Finding registers
+
+Use the interactive script [here](./tools/ebus_register_value_scan.py).
+
+This a read-only and generic version that allows to:
+
+- Search for exact values
+- Read-only, no writes
+- Search for changed values
+- Scan selected ranges
+- The script uses an internal database (registers_db.json) to:
+    - avoid querying registers known to be non-functional
+    - query multiple registers with a single command
+    - reduce the query time by a factor of 4
+
+It takes 140 ms per register during the first run, so it takes less than 3 hours for all 65,536 registers.
+Subsequent runs on the same values will take a maximum of 30 minutes.
+
+```
+usage: register_scan.py [-h] [--start START] [--end END] [--ebusctl EBUSCTL] [--delay DELAY] [--timeout TIMEOUT] [--log LOG] [--skip SKIP]
+
+Searching for eBUS Registers Using Successive Filtering.
+
+options:
+  -h, --help         show this help message and exit
+  --start START      First address included. The limits are inclusive. Decimal integers or hex values are accepted (default: 0x0000)
+  --end END          Last address included. The limits are inclusive. Decimal integers or hex values are accepted (default: 0x01ff)
+  --ebusctl EBUSCTL  Path to the ebusctl binary (default: ~/ebusd/src/tools/ebusctl)
+  --delay DELAY      Pause between two readings, in seconds (default: 0)
+  --timeout TIMEOUT  Read timeout, in seconds (default: 5.0)
+  --log LOG          JSON save state (default: register_value_scan.json)
+  --skip SKIP        File with 1 register per line. These registers will not be interrogated. (default: None)
+```
+
+Example:
+<details>
+```
+./register_scan.py --start 0 --end 0x12 --delay 0
+Searching for eBUS Registers Using Successive Filtering.
+  Range of addresses : 0x0000 à 0x0012 (tot: 19)
+  ebusctl path: ~/ebusd/src/tools/ebusctl
+
+Run 1: Define the desired initial values.
+Tip : to search values equal to zero, enter 0 and 0.
+  Lower Bound (Enter = None) : 0
+  Upper Bound (Enter = None) : 0
+  Error 0000: Response too short : '0100\n\n'
+  Error 0002: Response too short : '0100\n\n'
+  Error 0004: Response too short : '0100\n\n'
+  Error 0005: Response too short : '0100\n\n'
+  Error 0006: Response too short : '0100\n\n'
+  Error 0007: Response too short : '0100\n\n'
+  Error 0008: Response too short : '0100\n\n'
+  Error 000a: Response too short : '0100\n\n'
+  Error 000c: Response too short : '0100\n\n'
+  Error 000d: Response too short : '0100\n\n'
+  Error 000e: Response too short : '0100\n\n'
+  Error 000f: Response too short : '0100\n\n'
+  Error 0010: Response too short : '0100\n\n'
+  Error 0012: Response too short : '0100\n\n'
+Reading : 19/19 (100.0 %) - valid : 5 - errors : 14
+Run 1 : 5 candidate(s), 14 error(s).
+Saved state in register_value_scan.json.
+
+Run 2 : 5 candidate(s) to re-read.
+Look for the registers whose values have changed? [Y/n]
+Range of the new value to search for (optional):
+  Lower Bound (Enter = None) :
+  Upper Bound (Enter = None) :
+Launch with these settings ? [Y/n]
+Reading : 5/5 (100.0 %) - valid : 5 - errors : 0
+Run 2 : 1 candidate(s) kept, 0 error(s).
+Candidates (address : decimal / hex value) :
+  0011 : 1 / 0x0001
+Saved state in register_value_scan.json.
+Make another run? [Y/n] n
+
+Search ended.
+1 final candidate(s).
+Results saved in: register_value_scan.json
+```
+</details>
+
+
+### Finding registers (RW)
 
 Use the interactive script [here](./tools/bruteforce_registers.py).
 **Take the time to read the comments and adapt the script to your needs!**
