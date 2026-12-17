@@ -144,7 +144,9 @@ def read_registers(
             except ValueError as exc:
                 print(f"\n  Error {addr:04x}: {exc}", file=sys.stderr)
                 db_registers[addr] = None
-                # TODO handle global error counter;
+                # NOTE: handle global error counter; for now
+                # the number of errors is deduced from the substraction
+                # between the number of addresses passed and the number of values get.
 
         return results
 
@@ -344,7 +346,10 @@ def scan_range(
     chunk_size = 4
     for index, addresses in enumerate(it.batched(addresses, chunk_size), 1):
         try:
-            values |= read_registers(ebusctl, addresses, timeout, db_registers)
+            tmp_values = read_registers(ebusctl, addresses, timeout, db_registers)
+            values |= tmp_values
+            # Yes it's hacky; see note in read_registers()
+            errors += len(addresses) - len(tmp_values)
         except (RuntimeError, ValueError, subprocess.SubprocessError, OSError) as exc:
             errors += 1
             fmt_addr = ",".join(f"{addr:04x}" for addr in addresses)
