@@ -150,6 +150,9 @@ def read_registers(
 
         return results
 
+    if not addresses:
+        return {}
+
     # Query all addresses in the same command
     addresses = sorted(addresses)
     addresses_str = "".join([f"{addr:04x}" for addr in addresses])
