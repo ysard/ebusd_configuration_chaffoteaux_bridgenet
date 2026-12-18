@@ -17,6 +17,7 @@
 
 Install external dependency: `pip install pandas`
 """
+
 # Standard imports
 import argparse
 import itertools as it
@@ -28,9 +29,9 @@ import sys
 from collections import Counter
 from pathlib import Path
 from typing import Any
+
 # Custom imports
 import pandas as pd
-
 
 # Pretty print categories in the HTML
 CATEGORY_LABELS = {
@@ -128,20 +129,20 @@ def load_ebusd_csv(path: Path, delimiter: str = ",") -> dict[int, dict[str, Any]
             path,
             names=cols,
             # usecols=cols_filter_callback,
-            comment='#',
+            comment="#",
             header=None,
             delimiter=delimiter,
         )
         # Filter after loading (avoid error if columns are missing...); do not use usecols keyword
         # .loc[:, cols_filter_callback]
         .loc[:, lambda d: d.columns.map(cols_filter_callback)]
-        .dropna(how='all')  # Delete lines where ALL columns are NaN
+        .dropna(how="all")  # Delete lines where ALL columns are NaN
         .reset_index(drop=True)
-        #.astype("string")
+        # .astype("string")
     )
 
     # Prune commands that do not use registers (error, time related, etc.)
-    df = df.loc[df['PBSB'].isin(("2000", "2001", "2010", "200f", "2020"))]
+    df = df.loc[df["PBSB"].isin(("2000", "2001", "2010", "200f", "2020"))]
 
     # Debug only
     # pd.set_option('display.max_rows', 200)
@@ -159,7 +160,7 @@ def load_ebusd_csv(path: Path, delimiter: str = ",") -> dict[int, dict[str, Any]
     for field in ("ID", "field2", "field4", "field6"):
         # Cast hex values into int, + handle nan values to avoid auto cast into float64
         # Int64 type allows pd.NA value for nan value. It will be tested with pd.isna()
-        df[field] = df[field].apply(parse_hex_address).astype('Int64')
+        df[field] = df[field].apply(parse_hex_address).astype("Int64")
 
     # Build registers structure
     registers: dict[int, dict[str, Any]] = {}
@@ -175,18 +176,32 @@ def load_ebusd_csv(path: Path, delimiter: str = ",") -> dict[int, dict[str, Any]
             # print(register_def)
             circuit, name, comment, address, field, field_comment = register_def
 
-            description = f"{name} - {comment}" if not pd.isna(comment) and comment.lower() != name.lower() else name
+            description = (
+                f"{name} - {comment}"
+                if not pd.isna(comment) and comment.lower() != name.lower()
+                else name
+            )
             if not description:
                 description = circuit or "CSV entry"
 
             entry = registers.setdefault(
-                address, {"descriptions": set(), "categories": set(), "circuits": set(), "names": set()}
+                address,
+                {
+                    "descriptions": set(),
+                    "categories": set(),
+                    "circuits": set(),
+                    "names": set(),
+                },
             )
             entry["descriptions"].add(description)
             if circuit:
                 entry["circuits"].add(circuit)
 
-            names = {item for item in (name, comment, field, field_comment) if not pd.isna(item)}
+            names = {
+                item
+                for item in (name, comment, field, field_comment)
+                if not pd.isna(item)
+            }
             if names:
                 entry["names"].update(names)
 
@@ -225,17 +240,21 @@ def build_html(
 
         counts[status] += 1
         csv_info = csv_registers.get(address, {})
-        cells.append({
-            "a": f"{address:04X}",
-            "s": status,
-            "b": byte_count,
-            "d": list(csv_info.get("descriptions", [])),
-            "c": list(csv_info.get("categories", [])),
-            "n": list(csv_info.get("names", [])),
-            "r": list(csv_info.get("circuits", [])),
-        })
+        cells.append(
+            {
+                "a": f"{address:04X}",
+                "s": status,
+                "b": byte_count,
+                "d": list(csv_info.get("descriptions", [])),
+                "c": list(csv_info.get("categories", [])),
+                "n": list(csv_info.get("names", [])),
+                "r": list(csv_info.get("circuits", [])),
+            }
+        )
 
-    data = json.dumps(cells, ensure_ascii=False, indent=1, separators=(",", ":")).replace("</", "<\\/")
+    data = json.dumps(
+        cells, ensure_ascii=False, indent=1, separators=(",", ":")
+    ).replace("</", "<\\/")
     page_title = f"Register map - {json_path.name}"
 
     return """<!doctype html>
