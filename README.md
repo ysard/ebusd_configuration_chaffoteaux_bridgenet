@@ -45,6 +45,7 @@ Any help in filling in the gaps is **VERY** welcome.
      - [Bruteforce the errors to discover their corresponding codes](#bruteforce-the-errors-to-discover-their-corresponding-codes)
      - [Finding registers](#finding-registers)
      - [Finding registers (RW)](#finding-registers-rw)
+     - [Register map](#register-map)
    - [Handshake procedure](#handshake-procedure)
      - [Help request](#help-request)
    - [Other repositories & inspirations](#other-repositories--inspirations)
@@ -703,7 +704,8 @@ options:
 
 Example:
 <details>
-```
+
+```shell
 ./register_scan.py --start 0 --end 0x12 --delay 0
 Searching for eBUS Registers Using Successive Filtering.
   Range of addresses : 0x0000 à 0x0012 (tot: 19)
@@ -748,6 +750,7 @@ Search ended.
 1 final candidate(s).
 Results saved in: register_value_scan.json
 ```
+
 </details>
 
 
@@ -793,7 +796,7 @@ Use --break-system-packages if you know what you are doing
 and not working inside a virtual env.
 
 
-## Register map
+### Register map
 
 Using the [valid register scan script](./tools/ebus_register_value_scan.py),
 you can map the entire address space onto a diagram and display the status
@@ -801,12 +804,12 @@ of the registers (known, valid, invalid, etc.) or their category (DHW, boiler, e
 
 Here is the result: We can clearly see patterns—some of which are symmetrical!
 
-![](./home_assistant_integration/assets/register_map_patterns.webp)
+![](./tools/assets/register_map_patterns.webp)
 
 The location of the third alias for the hot water flow is easy to guess, as is the
 DHW comfort mode with three registers that change simultaneously:
 
-![](./home_assistant_integration/assets/register_map_analysis.webp)
+![](./tools/assets/register_map_analysis.webp)
 
 ```
 ~/ebusd/src/tools/ebusctl hex 3c 2000 06 a012 c012 e012
