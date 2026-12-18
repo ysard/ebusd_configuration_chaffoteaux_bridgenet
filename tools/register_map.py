@@ -20,7 +20,6 @@ Install external dependency: `pip install pandas`
 
 # Standard imports
 import argparse
-import itertools as it
 import csv
 import html
 import json
@@ -122,7 +121,9 @@ def load_ebusd_csv(path: Path, delimiter: str = ",") -> dict[int, dict[str, Any]
     ]
     # Clean a little for debugging
     cols_filter = ("type", "QQ", "ZZ", "part", "divider", "unit",)
-    cols_filter_callback = lambda x: not any(term in x for term in cols_filter)
+    def cols_filter_callback(text):
+        """Return True if the column name is not in `cols_filter`"""
+        return not any(term in text for term in cols_filter)
 
     df = (
         pd.read_csv(
@@ -223,14 +224,13 @@ def build_html(
 
     # Classify the registers & build their metadata
     for address in range(0x10000):
+        byte_count = None
         if address not in json_registers:
             status = "not_scanned"
-            byte_count = None
         elif address in csv_registers and json_registers[address] is None:
             status = "invalid_known"
         elif json_registers[address] is None:
             status = "invalid"
-            byte_count = None
         elif address in csv_registers:
             status = "known"
             byte_count = json_registers[address]
@@ -399,6 +399,7 @@ Gray means the address is absent from the JSON scan, not that it is invalid.</fo
 
 
 def main() -> int:
+    """Entry point"""
     parser = argparse.ArgumentParser(
         description="Generate an interactive HTML map of 16-bit configuration registers."
     )
