@@ -793,6 +793,36 @@ Use --break-system-packages if you know what you are doing
 and not working inside a virtual env.
 
 
+## Register map
+
+Using the [valid register scan script](./tools/ebus_register_value_scan.py),
+you can map the entire address space onto a diagram and display the status
+of the registers (known, valid, invalid, etc.) or their category (DHW, boiler, etc.).
+
+Here is the result: We can clearly see patterns—some of which are symmetrical!
+
+![](./home_assistant_integration/assets/register_map_patterns.webp)
+
+The location of the third alias for the hot water flow is easy to guess, as is the
+DHW comfort mode with three registers that change simultaneously:
+
+![](./home_assistant_integration/assets/register_map_analysis.webp)
+
+```
+~/ebusd/src/tools/ebusctl hex 3c 2000 06 a012 c012 e012
+~/ebusd/src/tools/ebusctl hex 3c 2000 06 c028 a028 e028
+```
+
+All of this significantly reduces the search space for new IDs and may also make
+it possible to predict the location of the IDs being searched for.
+
+Usage:
+
+    $ ./register_map.py registers_db.json mira_c_green.csv
+
+Note: The file `registers_db.json` is produced after a scan with `./tools/ebus_register_value_scan.py`.
+
+
 ## Handshake procedure
 
 TODO: help needed; See Issue ysard/ebusd_configuration_chaffoteaux_bridgenet#3.
