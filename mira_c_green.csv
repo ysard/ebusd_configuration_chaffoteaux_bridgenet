@@ -145,7 +145,7 @@ b,boiler,heat_request_status_2,Heating request status,37,fe,2010,0591,z5_heat_re
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 # Every 25s,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 b,boiler,target_temp_1,Target computed temp,37,fe,2010,6197,z1_target_temp,s,S3N,10,°C,Z1,_6297,s,IGN:2,,,,z2_target_temp,s,S3N,10,°C,Z2,_6397,s,IGN:2,,,,z3_target_temp,s,S3N,10,°C,Z3,,,,,,,,,,,,
-b,boiler,target_temp_2,Target computed temp,37,fe,2010,6497,z4_target_temp,s,S3N,10,°C,Z4,_6497,s,IGN:2,,,,z5_target_temp,s,S3N,10,°C,Z5,_6697,s,IGN:2,,,,z6_target_temp,s,S3N,10,°C,Z6,,,,,,,,,,,,
+b,boiler,target_temp_2,Target computed temp,37,fe,2010,6497,z4_target_temp,s,S3N,10,°C,Z4,_6597,s,IGN:2,,,,z5_target_temp,s,S3N,10,°C,Z5,_6697,s,IGN:2,,,,z6_target_temp,s,S3N,10,°C,Z6,,,,,,,,,,,,
 b,boiler,target_temp_3,Target computed temp,37,fe,2010,6797,z7_target_temp,s,S3N,10,°C,Z7,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
@@ -169,14 +169,14 @@ b,boiler,heat_temp_ranges_2,Installation temp range,37,fe,2020,0085,z5_heat_temp
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 b,boiler,dump_zones_1,Zones,37,fe,2020,6071,z1_water_max_temp,s,SIN,10,°C,Z1 Max water temp,_6072,s,IGN:2,,,,z2_water_max_temp,s,SIN,10,°C,Z2 Max water temp,_6073,s,IGN:2,,,,z3_water_max_temp,s,SIN,10,°C,Z3 Max water temp,_6074,s,IGN:2,,,,z4_water_max_temp,s,SIN,10,°C,Z4 Max water temp
 b,boiler,dump_zones_2,Zones,37,fe,2020,6075,z5_water_max_temp,s,SIN,10,°C,Z5 Max water temp,_6076,s,IGN:2,,,,z6_water_max_temp,s,SIN,10,°C,Z6 Max water temp,_6077,s,IGN:2,,,,z7_water_max_temp,s,SIN,10,°C,Z7 Max water temp,_6171,s,IGN:2,,,,z1_water_min_temp,s,SIN,10,°C,Z1 Min water temp
-b,boiler,dump_zones_3,Zones,37,fe,2020,6172,z2_water_min_temp,s,SIN,10,°C,Z3 Min water temp,_6173,s,IGN:2,,,,z3_water_min_temp,s,SIN,10,°C,Z3 Min water temp,_6174,s,IGN:2,,,,z4_water_min_temp,s,SIN,10,°C,Z4 Min water temp,_6175,s,IGN:2,,,,z5_water_min_temp,s,SIN,10,°C,Z5 Min water temp
-b,boiler,dump_zones_4,Zones,37,fe,2020,6176,z6_water_min_temp,s,SIN,10,°C,Z2 Min water temp,_6177,s,IGN:2,,,,z7_water_min_temp,s,SIN,10,°C,Z7 Min water temp,_6271,s,IGN:2,,,,z1_day_temp,s,SIN,10,°C,Z1 Day temperature,_6272,s,IGN:2,,,,z2_day_temp,s,SIN,10,°C,Z2 Day temperature
+b,boiler,dump_zones_3,Zones,37,fe,2020,6172,z2_water_min_temp,s,SIN,10,°C,Z2 Min water temp,_6173,s,IGN:2,,,,z3_water_min_temp,s,SIN,10,°C,Z3 Min water temp,_6174,s,IGN:2,,,,z4_water_min_temp,s,SIN,10,°C,Z4 Min water temp,_6175,s,IGN:2,,,,z5_water_min_temp,s,SIN,10,°C,Z5 Min water temp
+b,boiler,dump_zones_4,Zones,37,fe,2020,6176,z6_water_min_temp,s,SIN,10,°C,Z6 Min water temp,_6177,s,IGN:2,,,,z7_water_min_temp,s,SIN,10,°C,Z7 Min water temp,_6271,s,IGN:2,,,,z1_day_temp,s,SIN,10,°C,Z1 Day temperature,_6272,s,IGN:2,,,,z2_day_temp,s,SIN,10,°C,Z2 Day temperature
 b,boiler,dump_zones_5,Zones,37,fe,2020,6273,z3_day_temp,s,SIN,10,°C,Z3 Day temperature,_6274,s,IGN:2,,,,z4_day_temp,s,SIN,10,°C,Z4 Day temperature,_6275,s,IGN:2,,,,z5_day_temp,s,SIN,10,°C,Z5 Day temperature,_6276,s,IGN:2,,,,z6_day_temp,s,SIN,10,°C,Z6 Day temperature
 b,boiler,dump_zones_6,Zones,37,fe,2020,6277,z7_day_temp,s,SIN,10,°C,Z7 Day temperature,_6371,s,IGN:2,,,,z1_night_temp,s,SIN,10,°C,Z1 Night temperature,_6372,s,IGN:2,,,,z2_night_temp,s,SIN,10,°C,Z2 Night temperature,_6373,s,IGN:2,,,,z3_night_temp,s,SIN,10,°C,Z3 Night temperature
 b,boiler,dump_zones_7,Zones,37,fe,2020,6374,z4_night_temp,s,SIN,10,°C,Z4 Night temperature,_6375,s,IGN:2,,,,z5_night_temp,s,SIN,10,°C,Z5 Night temperature,_6376,s,IGN:2,,,,z6_night_temp,s,SIN,10,°C,Z6 Night temperature,_6377,s,IGN:2,,,,z7_night_temp,s,SIN,10,°C,Z7 Night temperature
 b,boiler,dump_zones_8,Zones,37,fe,2020,6471,z1_thermoreg_offset,s,SIN,10,°C,Z1 Thermoregulation offset,_6472,s,IGN:2,,,,z2_thermoreg_offset,s,SIN,10,°C,Z2 Thermoregulation offset,_6473,s,IGN:2,,,,z3_thermoreg_offset,s,SIN,10,°C,Z3 Thermoregulation offset,_6474,s,IGN:2,,,,z4_thermoreg_offset,s,SIN,10,°C,Z4 Thermoregulation offset
 b,boiler,dump_zones_9,Zones,37,fe,2020,6475,z5_thermoreg_offset,s,SIN,10,°C,Z5 Thermoregulation offset,_6476,s,IGN:2,,,,z6_thermoreg_offset,s,SIN,10,°C,Z6 Thermoregulation offset,_6477,s,IGN:2,,,,z7_thermoreg_offset,s,SIN,10,°C,Z7 Thermoregulation offset,_6571,s,IGN:2,,,,z1_fixed_temp,s,SIN,10,°C,Z1 Fixed temp
-b,boiler,dump_zones_10,Zones,37,fe,2020,6572,z2_fixed_temp,s,SIN,10,°C,Z3 Fixed temp,_6573,s,IGN:2,,,,z3_fixed_temp,s,SIN,10,°C,Z3 Fixed temp,_6574,s,IGN:2,,,,z4_fixed_temp,s,SIN,10,°C,Z4 Fixed temp,_6575,s,IGN:2,,,,z5_fixed_temp,s,SIN,10,°C,Z5 Fixed temp
+b,boiler,dump_zones_10,Zones,37,fe,2020,6572,z2_fixed_temp,s,SIN,10,°C,Z2 Fixed temp,_6573,s,IGN:2,,,,z3_fixed_temp,s,SIN,10,°C,Z3 Fixed temp,_6574,s,IGN:2,,,,z4_fixed_temp,s,SIN,10,°C,Z4 Fixed temp,_6575,s,IGN:2,,,,z5_fixed_temp,s,SIN,10,°C,Z5 Fixed temp
 b,boiler,dump_zones_11,Zones,37,fe,2020,6576,z6_fixed_temp,s,SIN,10,°C,Z6 Fixed temp,_6577,s,IGN:2,,,,z7_fixed_temp,s,SIN,10,°C,Z7 Fixed temp,_6671,s,IGN:2,,,,,s,SIN,10,°C,,_6672,s,IGN:2,,,,,s,SIN,10,°C,
 b,boiler,dump_zones_12,Zones,37,fe,2020,6673,,s,SIN,10,°C,,_6674,s,IGN:2,,,,,s,SIN,10,°C,,_6675,s,IGN:2,,,,,s,SIN,10,°C,,_6676,s,IGN:2,,,,,s,SIN,10,°C,
 b,boiler,dump_zones_13,Zones,37,fe,2020,6677,,s,SIN,10,°C,,_6771,s,IGN:2,,,,,s,SIN,10,°C,,_6772,s,IGN:2,,,,,s,SIN,10,°C,,_6773,s,IGN:2,,,,,s,SIN,10,°C,
