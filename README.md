@@ -798,7 +798,7 @@ and not working inside a virtual env.
 
 ### Register map
 
-Using the [valid register scan script](./tools/ebus_register_value_scan.py),
+Using the [register_map script](./tools/register_map.py),
 you can map the entire address space onto a diagram and display the status
 of the registers (known, valid, invalid, etc.) or their category (DHW, boiler, etc.).
 
