@@ -232,6 +232,8 @@ Note: In case of multiple values, there is 1 value per zone (z1, z2, etc.).
 | ?                                 | `de46`                                |                               |
 | DHW cleansing function ??         | `0b20`                                |                               |
 | DHW Celectic status               | `0f20`                                |                               | 256
+| DHW withdrawal                    | `0011`                                |                               |
+| DHW withdrawal flow               | `a012,c012,e012`                      |                               | 825
 | **Face panel related commands**
 | heating status                    | `0120`                                |                               |
 | DHW status                        | `0220`                                |                               |
