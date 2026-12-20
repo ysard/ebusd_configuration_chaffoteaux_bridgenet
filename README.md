@@ -677,12 +677,12 @@ Use the interactive script [here](./tools/ebus_register_value_scan.py).
 This a read-only and generic version that allows to:
 
 - Search for exact values
-- Read-only, no writes
+- Read-only, no writes (`2000` commands only)
 - Search for changed values
 - Scan selected ranges
 - The script uses an internal database (registers_db.json) to:
     - avoid querying registers known to be non-functional
-    - query multiple registers with a single command
+    - query multiple registers with a single command (4 max to avoid bus monopolization)
     - reduce the query time by a factor of 4
 
 It takes 140 ms per register during the first run, so it takes less than 3 hours for all 65,536 registers.
