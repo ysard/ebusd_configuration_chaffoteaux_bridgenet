@@ -233,14 +233,14 @@ Note: In case of multiple values, there is 1 value per zone (z1, z2, etc.).
 | DHW cleansing function ??         | `0b20`                                |                               |
 | DHW Celectic status               | `0f20`                                |                               | 256
 | DHW withdrawal                    | `0011`                                |                               |
-| DHW withdrawal flow               | `a012,c012,e012`                      |                               | 825
+| DHW withdrawal flow               | `a012,c012*,e012`                     |                               | 825
 | **Face panel related commands**
 | heating status                    | `0120`                                |                               |
 | DHW status                        | `0220`                                |                               |
 | SRA status                        | `0520`                                |                               | 224
 | **Misc**
 | settings change counter           | `d140`                                |                               |
-| boiler life time (minutes)*       | `50d9`                                |                               |
+| boiler life time (minutes)**      | `50d9`                                |                               |
 | ignition cycles                   | `42d8`                                |                               | 813
 | external temp                     | `7647`                                |                               | 835
 | external temp offset              | `7426`                                |                               | 249
@@ -272,8 +272,8 @@ Note: In case of multiple values, there is 1 value per zone (z1, z2, etc.).
 |                                   | `0119,0219,0319,0419,0519,0619,0719`  |                               |
 |                                   | `0990,0a90,0b90,0c90,0d90,0e90,0f90`  |                               |
 
-
-*: Yes, the boiler life time value is accessible in read AND write modes...
+*: Choosen ID when multiple IDs exist
+**: Yes, the boiler life time value is accessible in read AND write modes...
 
 ## Protocol for the 2001 commands
 
