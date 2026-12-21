@@ -1,6 +1,11 @@
 --- mqtt-hassio.cfg.orig	2026-01-19 06:55:32.944269700 +0100
-+++ mqtt-hassio.cfg	2026-12-16 19:36:45.298041000 +0100
-@@ -102,14 +102,15 @@
++++ mqtt-hassio.cfg	2026-12-21 22:39:23.717008300 +0100
+@@ -98,18 +98,19 @@
+ # when set to 1. If set to >1, then all messages passing the other filter criteria (including active read messages) will
+ # automatically be set to have a poll priority of at most this value, so these are automatically being polled.
+ # HA integration: filtering only seen messages to avoid unnecessary "pollution" and auto-poll all matched messages
+-filter-seen = 5
++filter-seen = 1
  # include only messages having a priority less than or equal to the specified value.
  #filter-priority =
  # include only messages having the specified circuit (partial match, alternatives and wildcard supported).
