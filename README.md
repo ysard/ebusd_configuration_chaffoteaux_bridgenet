@@ -256,6 +256,14 @@ Note: In case of multiple values, there is 1 value per zone (z1, z2, etc.).
 | pressure monitoring device        | `c328`                                |                               | 247
 | burner hours in CH                | `4bd1`                                |                               | 810
 | burner hours in DHW               | `4cd1`                                |                               | 811
+| fan status                        | `0641*,8641`                          | also related: `0445,8445`     | 821
+| diverter valve position           | `0001*,8001`                          |                               | 824
+| pump status                       | `0464*,8464`                          |                               |
+| **Manual control**                |                                       |                               |
+| Manual control activation         | `0c22*,8c22`                          |                               | 260
+| Manual boiler pump control        | `0e22*,8e22`                          |                               | 261
+| Manual fan control                | `0f22*,8f22`                          |                               | 262
+| Manual diverter valve control     | `0d22*,8d22`                          |                               | 263
 | **Inoa Green Ultra specific**
 | boiler flame power                | `6847`                                |                               |
 | pump operating hours              | `42d2`                                |                               |
