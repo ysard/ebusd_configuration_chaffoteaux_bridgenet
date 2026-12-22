@@ -163,7 +163,8 @@ Check the modification:
 | 2001  | cast features/read values with allowed range of values as additional data† |
 | 2002  | error log interrogation                   |
 | 2004  | error detection/disappearance             |
-| 200f  |                                           |
+| 200e  | broadcast with range values (`[ID][value][min][max]`) |
+| 200f  | broadcast with status values              |
 | 2010  | cast features/cast data read-only values/set values* |
 | 2020  | cast manual changes/dump registers/set values* |
 | 2031  | master device identificator broadcasts    |
@@ -211,6 +212,7 @@ Note: In case of multiple values, there is 1 value per zone (z1, z2, etc.).
 | heat slope                        | `6a71,6a72,6a73,6a74,6a75,6a76,6a77`  |                               | 422
 | ?                                 | `6b71,6b72,6b73,6b74,6b75,6b76,6b77`  |                               |
 | ?                                 | `6c71,6c72,6c73,6c74,6c75,6c76,6c77`  |                               |
+| target room temp                  | `6996,6a96,6b96,6c96,6d96,6e96,6f96`  |                               |
 | boiler status                     | `c04b`                                | 0x65,0x12 (pump circ?), 0x34 (ask reset after error?)             |
 | heat thermoregulation selection   | `c079,c07a,c07b,c07c,c07d,c07e,c07f`  |                               | 421
 | heat room temp influence          | `c279,c27a,c27b,c27c,c27d,c27e,c27f`  |                               | 424
@@ -221,10 +223,10 @@ Note: In case of multiple values, there is 1 value per zone (z1, z2, etc.).
 | heat boost time (s)               | `602b`                                |                               | 244
 | fan speed (x100 rpm)              | `4013`                                |                               | 822
 | flame active                      | `0e11`                                |                               |
+| antifreeze temp [0.2;15]          | `6426`                                |                               |
 | **Domestic Hot Water (DHW) related commands**
 | DHW comfort mode            	    | `c028`                                |                               | 250
 | DHW water target temp             | `6126`                                |                               | 200
-| DHW water antifreeze temp [0.2;15]| `6426`                                |                               |
 | DHW water real temp               | `6147`                                |                               |
 | DHW comfort state                 | `d746`                                |                               | 250
 | ?                                 | `da46`                                |                               |
@@ -257,7 +259,7 @@ Note: In case of multiple values, there is 1 value per zone (z1, z2, etc.).
 | burner hours in CH                | `4bd1`                                |                               | 810
 | burner hours in DHW               | `4cd1`                                |                               | 811
 | fan status                        | `0641*,8641`                          | also related: `0445,8445`     | 821
-| diverter valve position           | `0001*,8001`                          |                               | 824
+| diverter valve status             | `0001*,8001`                          |                               | 824
 | pump status                       | `0464*,8464`                          |                               |
 | **Manual control**                |                                       |                               |
 | Manual control activation         | `0c22*,8c22`                          |                               | 260
