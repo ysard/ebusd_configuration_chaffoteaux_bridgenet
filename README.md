@@ -654,6 +654,8 @@ TODO: help needed; See Issue ysard/ebusd_configuration_chaffoteaux_bridgenet#3.
 - https://github.com/john30/ebusd-configuration/issues/103
 - https://github.com/john30/ebusd-configuration/issues/27
 
+- https://github.com/claytonn73/ariston-nimbus-ebusd
+- https://github.com/gatisvil/nimbus-flex-ebusd
 
 ## :book: License
 
