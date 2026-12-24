@@ -252,6 +252,26 @@ def ask_yes_no(prompt: str, default: bool = True):
         print("Incorrect answer!")
 
 
+def load_snapshot(path: str, pass_number: int = 1) -> dict:
+    """Get the snapshot of registers obtained from the given pass in the logs"""
+    path = Path(path)
+    if path.exists() and path.stat().st_size > 0:
+        try:
+            content = json.loads(path.read_text(encoding="utf-8"))
+            if not isinstance(content, list):
+                raise ValueError("JSON: root is not a list!")
+        except json.JSONDecodeError:
+            return {}
+    else:
+        return {}
+
+    for run in content:
+        if run["pass"] == pass_number:
+            return {int(addr, 16): v for addr, v in run["snapshot"].items()}
+
+    return {}
+
+
 def save_snapshot(path: str, snapshot: dict, candidates: dict, pass_number: int):
     """Save the snapshot (not filtered) and candidates (filtered) into a JSON file
 
@@ -377,10 +397,13 @@ def scan_range(
     return values, errors
 
 
-def search_loop(log, *scan_params):
+def search_loop(log: str, reuse: bool, *scan_params):
     """Iterative runs to identify the registers containing the values being searched for
     or that have simply been modified
 
+    :param log: Path of the JSON save state
+    :param reuse: Allow to reuse the snapshot of the previous run.
+        Skip the first scan.
     :param scan_params: Params expected by :meth:`scan_range`.
         i.e. `start, end, ebusctl, skip_registers, delay, timeout`.
     """
@@ -389,7 +412,10 @@ def search_loop(log, *scan_params):
     print("Tip: to search values equal to zero, enter 0 and 0.")
     initial_bounds = ask_interval()
 
-    snapshot, errors = scan_range(*scan_params)
+    errors = 0
+    if not reuse or not (snapshot := load_snapshot(log)):
+        snapshot, errors = scan_range(*scan_params)
+
     candidates = {
         address: value
         for address, value in snapshot.items()
@@ -505,6 +531,13 @@ def main():
         default=None,
         help="File with 1 register per line. These registers will not be interrogated.",
     )
+    parser.add_argument(
+        "--reuse",
+        default=False,
+        action="store_true",
+        help="Reuse the snapshot of the first pass of the previous run. "
+        "This allows to skip the rescan of all working registers.",
+    )
     args = parser.parse_args()
 
     if not 0 <= args.start <= args.end <= 0xffff:
@@ -526,6 +559,7 @@ def main():
 
     search_loop(
         args.log,
+        args.reuse,
         args.start,
         args.end,
         args.ebusctl,
