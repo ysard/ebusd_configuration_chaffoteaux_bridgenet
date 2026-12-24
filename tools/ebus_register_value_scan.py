@@ -125,15 +125,15 @@ def read_registers(
 
     :return: Dictionary of addresses as keys, values as values.
     """
-    # do not interrogate not working registers
-    db_registers = db_registers or {}
-    non_working_registers = {k for k, v in db_registers.items() if v is None}
-    addresses = set(addresses) - non_working_registers
+    if not addresses:
+        return {}
 
-    if len(addresses & db_registers.keys()) != len(addresses):
+    db_registers = db_registers or {}
+
+    if len(set(addresses) & db_registers.keys()) != len(addresses):
         # not all addresses are known: fallback
         results = {}
-        for addr in sorted(addresses):
+        for addr in addresses:
             command = f"{ebusctl} hex 3c200002{addr:04x}"
 
             try:
@@ -149,11 +149,7 @@ def read_registers(
 
         return results
 
-    if not addresses:
-        return {}
-
     # Query all addresses in the same command
-    addresses = sorted(addresses)
     addresses_str = "".join([f"{addr:04x}" for addr in addresses])
     command = f"{ebusctl} hex 3c2000{len(addresses) * 2:02}{addresses_str}"
 
@@ -335,15 +331,17 @@ def scan_range(
     addresses = previous if previous is not None else range(start, end + 1)
     values = {}
     errors = 0
-    total = len(addresses)
 
+    # Load known registers
+    db_registers = load_db_registers()
+
+    # Skip registers
     not_wanted_registers = {
         int(addr, 16) for addr in skip_registers | NOT_WANTED_REGISTERS
     }
-    addresses = sorted(set(addresses) - not_wanted_registers)
-
-    # NOTE: for now placed here... reloaded before each run, written after
-    db_registers = load_db_registers()
+    # Also skip invalid registers known from previous runs
+    addresses = sorted(set(addresses) - not_wanted_registers - {k for k, v in db_registers.items() if v is None})
+    total = len(addresses)
 
     chunk_size = 4
     for index, addresses in enumerate(it.batched(addresses, chunk_size), 1):
