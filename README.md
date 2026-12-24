@@ -264,6 +264,8 @@ Note: In case of multiple values, there is 1 value per zone (z1, z2, etc.).
 | Pump PWM max                      | `c928`                                |                               |
 | Pump PWM min                      | `ca28`                                |                               |
 | Pump Delta T speed switch         | `2326,4326,6326*`                     |                               | 239
+| hot water start delay             | `a327,c327*,e327`                     |                               | 252
+| delay before heating mode return  | `a127,c127*,e127`                     |                               | 255
 | **Manual control**                |                                       |                               |
 | Manual control activation         | `0c22*,8c22`                          |                               | 260
 | Manual boiler pump control        | `0e22*,8e22`                          |                               | 261
