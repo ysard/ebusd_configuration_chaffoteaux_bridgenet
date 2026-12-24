@@ -81,12 +81,6 @@ def parse_hex_output(
         + the number of data bytes processed.
     """
     compact = output.strip().lower()
-
-    if formatter:
-        raw = bytes.fromhex(compact)
-        length, _bytemask, *values = unpack(formatter, raw)
-        return values, length - 1
-
     if not compact or len(compact) % 2:
         raise ValueError(f"Invalid hexadecimal response: {output!r}")
 
@@ -94,6 +88,10 @@ def parse_hex_output(
         raw = bytes.fromhex(compact)
     except ValueError as exc:
         raise ValueError(f"Non-hexadecimal response: {output!r}") from exc
+
+    if formatter:
+        length, _bytemask, *values = unpack(formatter, raw)
+        return values, length - 1
 
     if len(raw) < 3:
         raise ValueError(f"Response too short (invalid register?): {output!r}")
@@ -171,7 +169,7 @@ def read_registers(
     return dict(zip(addresses, values))
 
 
-def ebus_cmd(command: str, timeout: Numeric, retry: int = 3):
+def ebus_cmd(command: str, timeout: Numeric, retry: int = 4):
     """Execute an ebusctl command and return stdout"""
     # Retry loop to handle bus errors
     while retry:
@@ -203,6 +201,8 @@ def ebus_cmd(command: str, timeout: Numeric, retry: int = 3):
             )
         ):
             retry -= 1
+            # print(" retry....", retry)
+            time.sleep(1)
             continue
         break
 
