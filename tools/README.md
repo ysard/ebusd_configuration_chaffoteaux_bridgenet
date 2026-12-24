@@ -110,6 +110,7 @@ options:
   --timeout TIMEOUT  Read timeout, in seconds (default: 5.0)
   --log LOG          JSON save state (default: register_value_scan.json)
   --skip SKIP        File with 1 register per line. These registers will not be interrogated. (default: None)
+  --reuse            Reuse the snapshot of the first pass of the previous run. This allows to skip the rescan of all working registers. (default: False)
 ```
 
 Example:
