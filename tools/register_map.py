@@ -120,7 +120,7 @@ def load_ebusd_csv(path: Path, delimiter: str = ",") -> dict[int, dict[str, Any]
         'field7', 'field7_part', 'field7_type', 'field7_divider', 'field7_unit', 'field7_comment',
     ]
     # Clean a little for debugging
-    cols_filter = ("type", "QQ", "ZZ", "part", "divider", "unit",)
+    cols_filter = ("type", "QQ", "ZZ", "part", "divider",)
     def cols_filter_callback(text):
         """Return True if the column name is not in `cols_filter`"""
         return not any(term in text for term in cols_filter)
@@ -152,10 +152,10 @@ def load_ebusd_csv(path: Path, delimiter: str = ",") -> dict[int, dict[str, Any]
     # Extract the entities and all fields that can define them
     # ID, field2, field4, field6 are likely to contain hex addresses
     cols = [
-        ["circuit", "name", "comment", "ID", "field1", "field1_comment",],
-        ["circuit", "name", "comment", "field2", "field3", "field3_comment",],
-        ["circuit", "name", "comment", "field4", "field5", "field5_comment",],
-        ["circuit", "name", "comment", "field6", "field7", "field7_comment",],
+        ["circuit", "name", "comment", "ID", "field1", "field1_comment", "field1_unit",],
+        ["circuit", "name", "comment", "field2", "field3", "field3_comment", "field3_unit",],
+        ["circuit", "name", "comment", "field4", "field5", "field5_comment", "field5_unit",],
+        ["circuit", "name", "comment", "field6", "field7", "field7_comment", "field7_unit",],
     ]
 
     for field in ("ID", "field2", "field4", "field6"):
