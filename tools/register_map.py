@@ -393,6 +393,13 @@ Gray means the address is absent from the JSON scan, not that it is invalid.</fo
     applyFilters();
     selection.textContent = "Hover a square to inspect its register.";
   });
+
+  // Clear filters on Escape key press
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+        document.getElementById("clear").click();
+    }
+  });
 </script>
 </body>
 </html>"""
