@@ -149,8 +149,55 @@ def load_ebusd_csv(path: Path, delimiter: str = ",") -> dict[int, dict[str, Any]
     # pd.set_option('display.max_rows', 200)
     # print(df.head(100))
 
+    # Build registers structure
+    registers: dict[int, dict[str, Any]] = {}
+
+    def add_entry(register_def):
+        """Build an register entry from the given register fields
+
+        Fields expected to define a register:
+            "circuit", "name", "comment", "ID", "field1", "field1_comment", "field1_unit"
+        """
+        circuit, name, comment, address, field, field_comment, unit = register_def
+        if circuit == "broadcast":
+            return
+
+        # Use minimal fields for the description
+        description = " - ".join({item.lower() for item in (name, field) if not pd.isna(item)})
+        if not description:
+            description = circuit or "CSV entry"
+
+        entry = registers.setdefault(
+            address,
+            {
+                "descriptions": set(),
+                "categories": set(),
+                "circuits": set(),
+                "names": set(),
+                "units": set(),
+            },
+        )
+        entry["descriptions"].add(description)
+        if circuit:
+            entry["circuits"].add(circuit)
+
+        names = {
+            item
+            for item in (name, comment, field, field_comment)
+            if not pd.isna(item)
+        }
+        entry["names"].update(names)
+
+        if not pd.isna(unit):
+            entry["units"].add(unit)
+
+        for category in classify_register(circuit, names):
+            entry["categories"].add(category)
+
+
     # Extract the entities and all fields that can define them
     # ID, field2, field4, field6 are likely to contain hex addresses
+    # It's a sliding window over a multiple fields definition.
     cols = [
         ["circuit", "name", "comment", "ID", "field1", "field1_comment", "field1_unit",],
         ["circuit", "name", "comment", "field2", "field3", "field3_comment", "field3_unit",],
@@ -163,8 +210,6 @@ def load_ebusd_csv(path: Path, delimiter: str = ",") -> dict[int, dict[str, Any]
         # Int64 type allows pd.NA value for nan value. It will be tested with pd.isna()
         df[field] = df[field].apply(parse_hex_address).astype("Int64")
 
-    # Build registers structure
-    registers: dict[int, dict[str, Any]] = {}
 
     for _, row in df.iterrows():
         # print(row)
@@ -174,40 +219,7 @@ def load_ebusd_csv(path: Path, delimiter: str = ",") -> dict[int, dict[str, Any]
                 # Skip unknown ID / not correctly parsed
                 continue
 
-            # print(register_def)
-            circuit, name, comment, address, field, field_comment = register_def
-
-            description = (
-                f"{name} - {comment}"
-                if not pd.isna(comment) and comment.lower() != name.lower()
-                else name
-            )
-            if not description:
-                description = circuit or "CSV entry"
-
-            entry = registers.setdefault(
-                address,
-                {
-                    "descriptions": set(),
-                    "categories": set(),
-                    "circuits": set(),
-                    "names": set(),
-                },
-            )
-            entry["descriptions"].add(description)
-            if circuit:
-                entry["circuits"].add(circuit)
-
-            names = {
-                item
-                for item in (name, comment, field, field_comment)
-                if not pd.isna(item)
-            }
-            if names:
-                entry["names"].update(names)
-
-            for category in classify_register(circuit, names):
-                entry["categories"].add(category)
+            add_entry(register_def)
 
     return registers
 
