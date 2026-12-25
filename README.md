@@ -219,6 +219,7 @@ Note: In case of multiple values, there is 1 value per zone (z1, z2, etc.).
 | heat boost time (s)               | `602b`                                |                               | 244
 | flame active                      | `0e11`                                |                               |
 | antifreeze temp [0.2;15]          | `6426`                                |                               |
+| low pressure warning              | `c12a` (unused)                       |                               | 241
 | **Domestic Hot Water (DHW) related commands**
 | DHW comfort mode            	    | `c028`                                |                               | 250
 | DHW water target temp             | `6126`                                |                               | 200
