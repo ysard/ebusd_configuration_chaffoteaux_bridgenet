@@ -355,12 +355,8 @@ def scan_range(
     # Load known registers
     db_registers = load_db_registers()
 
-    # Skip registers
-    not_wanted_registers = {
-        int(addr, 16) for addr in skip_registers | NOT_WANTED_REGISTERS
-    }
     # Also skip invalid registers known from previous runs
-    addresses = sorted(set(addresses) - not_wanted_registers - {k for k, v in db_registers.items() if v is None})
+    addresses = sorted(set(addresses) - skip_registers - {k for k, v in db_registers.items() if v is None})
     total = len(addresses)
 
     chunk_size = 4
@@ -476,7 +472,7 @@ def search_loop(log: str, reuse: bool, *scan_params):
     print(f"Results saved in: {log}")
 
 
-def load_registers(path: str) -> set:
+def load_registers(path: str) -> set[int]:
     """Get a set of registers stored in a text file (one per line)"""
     if path is None:
         return set()
@@ -490,7 +486,8 @@ def load_registers(path: str) -> set:
 
     registers = set(path.read_text(encoding="utf-8").split())
     print(f"{len(registers)} registers loaded.")
-    return registers
+
+    return {int(addr, 16) for addr in registers}
 
 
 def main():
@@ -554,7 +551,7 @@ def main():
     )
     print(f"  ebusctl path: {args.ebusctl}")
 
-    skip_registers = load_registers(args.skip)
+    skip_registers = load_registers(args.skip) | NOT_WANTED_REGISTERS
     print()
 
     search_loop(
