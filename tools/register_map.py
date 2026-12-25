@@ -32,6 +32,9 @@ from typing import Any
 # Custom imports
 import pandas as pd
 
+# Local imports
+from lib import DGTO
+
 # Pretty print categories in the HTML
 CATEGORY_LABELS = {
     "central_heating": "Central heating",
@@ -175,6 +178,7 @@ def load_ebusd_csv(path: Path, delimiter: str = ",") -> dict[int, dict[str, Any]
                 "circuits": set(),
                 "names": set(),
                 "units": set(),
+                "dgto": DGTO.from_id(address),
             },
         )
         entry["descriptions"].add(description)
@@ -261,6 +265,7 @@ def build_html(
                 "c": list(csv_info.get("categories", [])),
                 "n": list(csv_info.get("names", [])),
                 "r": list(csv_info.get("circuits", [])),
+                "do": dgto.domain if (dgto := csv_info.get("dgto")) else None,
             }
         )
 
@@ -324,6 +329,11 @@ def build_html(
   <label>Highlight:
     <select id="category-filter"><option value="">All functions</option></select>
   </label>
+  <label>DGTO domain:
+    <select id="do-filter">
+        <option value="">All values</option>
+    </select>
+  </label>
   <button id="clear" type="button">Clear filters</button>
   <div id="selection" class="subtle">Hover a square to inspect its register.</div>
 </section>
@@ -335,15 +345,25 @@ Gray means the address is absent from the JSON scan, not that it is invalid.</fo
   const map = document.getElementById("map");
   const selection = document.getElementById("selection");
   const categoryFilter = document.getElementById("category-filter");
+  const doFilter = document.getElementById("do-filter");
   const addressSearch = document.getElementById("address-search");
   const labels = """ + str(CATEGORY_LABELS) + """;
   const totals = {invalid: 0, unknown: 0, known: 0, not_scanned: 0, invalid_known: 0};
   const categories = new Set();
 
+  // Populate filtering menus
   for (const item of cells) {
     totals[item.s]++;
     (item.c || []).forEach(value => categories.add(value));
   }
+
+  const doValues = new Set();
+  for (const item of cells) {
+    if (item.do !== null && item.do !== undefined) {
+      doValues.add(item.do);
+    }
+  }
+
   // Summary text
   document.getElementById("summary").textContent =
     `${totals.known.toLocaleString()} referenced · ` +
@@ -352,11 +372,20 @@ Gray means the address is absent from the JSON scan, not that it is invalid.</fo
     `${totals.not_scanned.toLocaleString()} not scanned` +
     `${totals.invalid_known.toLocaleString()} invalid but known · `;
 
+  // Category menu
   [...categories].sort().forEach(category => {
     const option = document.createElement("option");
     option.value = category;
     option.textContent = labels[category] || category.replaceAll("_", " ");
     categoryFilter.appendChild(option);
+  });
+
+  // DGTO menu
+  [...doValues].sort((a, b) => Number(a) - Number(b)).forEach(value => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = value;
+      doFilter.appendChild(option);
   });
 
   const elements = [];
@@ -389,19 +418,23 @@ Gray means the address is absent from the JSON scan, not that it is invalid.</fo
   function applyFilters() {
     const category = categoryFilter.value;
     const query = addressSearch.value.trim().replace(/^0x/i, "").toUpperCase();
+    const doValue = doFilter.value;
     for (const {square, item} of elements) {
       const categoryMatch = !category || (item.c || []).includes(category);
       const searchMatch = !query || item.a.includes(query);
-      square.classList.toggle("dimmed", !categoryMatch || !searchMatch);
+      const doMatch = !doValue || item.do == doValue;
+      square.classList.toggle("dimmed", !categoryMatch || !searchMatch || !doMatch);
       square.classList.toggle("category-match", Boolean(category) && categoryMatch);
       square.classList.toggle("search-match", Boolean(query) && searchMatch);
     }
   }
   categoryFilter.addEventListener("change", applyFilters);
   addressSearch.addEventListener("input", applyFilters);
+  doFilter.addEventListener("change", applyFilters);
   document.getElementById("clear").addEventListener("click", () => {
     categoryFilter.value = "";
     addressSearch.value = "";
+    doFilter.value = "";
     applyFilters();
     selection.textContent = "Hover a square to inspect its register.";
   });
