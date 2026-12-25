@@ -276,7 +276,7 @@ def build_html(
   .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1rem; margin-top: 1rem; margin-bottom: .8rem; }
   input, select, button { font: inherit; padding: .48rem .6rem; border: 1px solid #bac2cb; border-radius: 6px; background: white; }
   button { cursor: pointer; }
-  #selection { flex: 1 1 100%; min-height: 1.5rem; }
+  #selection { flex: 1 1 100%; height: 2.3rem; }
   #map-wrap { overflow: auto; padding: 8px; background: white; border: 1px solid #d9dee4; border-radius: 8px; }
   #map { display: grid; grid-template-columns: repeat(256, minmax(2px, 1fr)); gap: 1px; min-width: 650px; aspect-ratio: 1; }
   /*.cell { min-width: 0; min-height: 0; border-radius: 1px; cursor: crosshair; }*/
