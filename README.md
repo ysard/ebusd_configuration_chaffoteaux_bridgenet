@@ -92,8 +92,8 @@ Example of command used to launch ebusd daemon:
 
     ebusd -d 192.168.1.65:3333 --latency=200000 --configpath=/path_to_your_config_files/ --enablehex --receivetimeout=100 --sendretries=2
 
-Optional Inoa Green Ultra reads are provided in [optional/inoa_green_ultra.csv](./optional/inoa_green_ultra.csv).
-It complements the Mira profile. For the Mira boiler, just delete or keep the `optional` repository
+Optional configs for Inoa Green Ultra and Serelia Green reads are provided in [optional directory](./optional/).
+They complement the Mira profile. Just delete the optional files you do not need or keep the `optional` repository
 outside the directory passed to `--configpath` (ebusd can load subdirectories).
 
 Logs will be generated into `/var/log/ebusd.log`.
