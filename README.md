@@ -274,6 +274,12 @@ Note: In case of multiple values, there is 1 value per zone (z1, z2, etc.).
 | Gas valve modulation type ratio   | `1222`                                |                               | 221
 | Heating start-up delay            | `a527,c527*,e527`                     |                               | 225
 | Post-vent after a heating request | `1120`                                |                               | 243
+| Pump operation                    | `c228`                                |                               | 238
+| Slow ignition power PCT           | `2529,4529,6529*`                     |                               | 220
+| Ignition delay type               | `1320`                                |                               | 235
+| Heating boiler max adj power PCT  | `2629,4629,6629*`                     |                               | 231
+| Ignition delay                    | `a027,c027*,e027`                     |                               | 236
+| Heating post circulation          | `a227,c227*,e227`                     |                               | 237
 | **Manual control**                |                                       |                               |
 | Manual control activation         | `0c22*,8c22`                          |                               | 260
 | Manual boiler pump control        | `0e22*,8e22`                          |                               | 261
