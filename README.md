@@ -265,8 +265,15 @@ Note: In case of multiple values, there is 1 value per zone (z1, z2, etc.).
 | Pump PWM max                      | `c928`                                |                               | 245
 | Pump PWM min                      | `ca28`                                |                               | 246
 | Pump Delta T speed switch         | `2326,4326,6326*`                     |                               | 239
-| hot water start delay             | `a327,c327*,e327`                     |                               | 252
-| delay before heating mode return  | `a127,c127*,e127`                     |                               | 255
+| DHW start delay                   | `a327,c327*,e327`                     |                               | 252
+| DHW delay before heating mode return | `a127,c127*,e127`                  |                               | 255
+| DHW anticycling comfort           | `a427,c427*,e427`                     |                               | 251
+| DHW burner shut-off temp          | `0820*,8820`                          |                               | 253
+| DHW post-circ and post-vent       | `1220`                                |                               | 254
+| Thermostat type                   | `0182*,8182`                          |                               | 223
+| Gas valve modulation type ratio   | `1222`                                |                               | 221
+| Heating start-up delay            | `a527,c527*,e527`                     |                               | 225
+| Post-vent after a heating request | `1120`                                |                               | 243
 | **Manual control**                |                                       |                               |
 | Manual control activation         | `0c22*,8c22`                          |                               | 260
 | Manual boiler pump control        | `0e22*,8e22`                          |                               | 261
