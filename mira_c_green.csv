@@ -282,7 +282,7 @@ r,boiler,heating_post_vent_duration,Heating post-ventilation duration,,3c,2000,1
 r,boiler,thermostat_type,Thermostat type,,3c,2000,0182,,s,IGN:1,,,,,s,UCH,0=floor_safety;1=ambient,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 r,boiler,gas_valve_modulation_type_ratio,Gas valve modulation type ratio,,3c,2000,1222,,s,IGN:1,,,,,s,UCH,0=1_4;1=1_10,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-r,boiler,maintenance_months,Months before maintenance,,3c,2000,c627,,s,UCH,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+r,boiler,maintenance_months,Months before maintenance,,3c,2000,c627,,s,IGN:1,,,,,s,UCH,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 w,boiler,maintenance_months,Months before maintenance,,3c,2020,c627,,m,UCH,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 r,boiler,maintenance_alert,Maintenance alert,,3c,2000,0e20,,s,onoff,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
