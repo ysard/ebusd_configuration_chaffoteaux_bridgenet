@@ -286,6 +286,9 @@ Note: In case of multiple values, there is 1 value per zone (z1, z2, etc.).
 | Manual diverter valve control     | `0d22*,8d22`                          |                               | 263
 | **Inoa Green Ultra specific**
 | pump operating hours              | `42d2`                                |                               |
+| **Serelia Green specific**
+| DHW tank temp                     | `63a2`                                |                               |
+| DHW economy temp                  | `6226`                                |                               |
 | **Unknown**
 |                                   | `6047`                                |                               |
 |                                   | `6d26`                                |                               |
@@ -671,6 +674,9 @@ TODO: help needed; See Issue ysard/ebusd_configuration_chaffoteaux_bridgenet#3.
 
 - https://github.com/claytonn73/ariston-nimbus-ebusd
 - https://github.com/gatisvil/nimbus-flex-ebusd
+
+- Serelia Green support built with the help of @acommuni
+
 
 ## :book: License
 
