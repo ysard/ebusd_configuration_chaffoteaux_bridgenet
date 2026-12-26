@@ -263,7 +263,7 @@ Note: In case of multiple values, there is 1 value per zone (z1, z2, etc.).
 | Pump PWM max                      | `c928`                                |                               | 245
 | Pump PWM min                      | `ca28`                                |                               | 246
 | Pump Delta T speed switch         | `2326,4326,6326*`                     |                               | 239
-| DHW start delay                   | `a327,c327*,e327`                     |                               | 252
+| DHW start-up delay                | `a327,c327*,e327`                     |                               | 252
 | DHW delay before heating mode return | `a127,c127*,e127`                  |                               | 255
 | DHW anticycling comfort           | `a427,c427*,e427`                     |                               | 251
 | DHW burner shut-off temp          | `0820*,8820`                          |                               | 253
@@ -271,13 +271,13 @@ Note: In case of multiple values, there is 1 value per zone (z1, z2, etc.).
 | Thermostat type                   | `0182*,8182`                          |                               | 223
 | Gas valve modulation type ratio   | `1222`                                |                               | 221
 | Heating start-up delay            | `a527,c527*,e527`                     |                               | 225
-| Post-vent after a heating request | `1120`                                |                               | 243
 | Pump operation                    | `c228`                                |                               | 238
 | Slow ignition power PCT           | `2529,4529,6529*`                     |                               | 220
 | Ignition delay type               | `1320`                                |                               | 235
 | Heating boiler max adj power PCT  | `2629,4629,6629*`                     |                               | 231
 | Ignition delay                    | `a027,c027*,e027`                     |                               | 236
-| Heating post circulation          | `a227,c227*,e227`                     |                               | 237
+| Heating post-circulation          | `a227,c227*,e227`                     |                               | 237
+| Heating post-ventilation          | `1120`                                |                               | 243
 | ignition cycles                   | `42d8`                                |                               | 813
 | **Manual control**                |                                       |                               |
 | Manual control activation         | `0c22*,8c22`                          |                               | 260
