@@ -27,6 +27,7 @@ import re
 import sys
 from collections import Counter
 from pathlib import Path
+import textwrap
 from typing import Any
 
 # Custom imports
@@ -196,12 +197,37 @@ def load_ebusd_csv(path: Path, delimiter: str = ",") -> dict[int, dict[str, Any]
             entry["categories"].add(category)
 
 
+    # Agregated queries:
+    # The ID field has multiple registers that are queried once (1 per field defined after)
+    id_length = df["ID"].str.len()
+    df_filtered = df[((id_length > 4) & (id_length % 4 == 0))]
+    # print(df_filtered.head(100))
+    cols = [
+        # NOTE: no more than 4 queried register at a time...
+        ["circuit", "name", "comment", "field2", "field2_comment", "field2_unit",],
+        ["circuit", "name", "comment", "field3", "field3_comment", "field3_unit",],
+        ["circuit", "name", "comment", "field4", "field4_comment", "field4_unit",],
+        ["circuit", "name", "comment", "field5", "field5_comment", "field5_unit",],
+    ]
+
+    for _, row in df_filtered.iterrows():
+        # print(row)
+        for addr, tpl in zip(textwrap.wrap(row["ID"], width=4), cols):
+            register_def = list(row[tpl])
+
+            # Insert the parsed hex address from the ID field in the 3rd position
+            # as a legit broadcast query
+            register_def.insert(3, parse_hex_address(addr))
+            add_entry(register_def)
+        # input("pause")
+
+
     # Extract the entities and all fields that can define them
     # ID, field2, field4, field6 are likely to contain hex addresses
     # It's a sliding window over a multiple fields definition.
     cols = [
         ["circuit", "name", "comment", "ID", "field1", "field1_comment", "field1_unit",],
-        # This one is for 2000 queries: the field1 has the type IGN:1;
+        # This one is for 2000 1 register read queries: the field1 has the type IGN:1;
         # The register is fully defined in the field2 as the unit we search...
         ["circuit", "name", "comment", "ID", "field1", "field1_comment", "field2_unit",],
         ["circuit", "name", "comment", "field2", "field3", "field3_comment", "field3_unit",],
