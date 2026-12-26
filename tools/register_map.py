@@ -201,6 +201,9 @@ def load_ebusd_csv(path: Path, delimiter: str = ",") -> dict[int, dict[str, Any]
     # It's a sliding window over a multiple fields definition.
     cols = [
         ["circuit", "name", "comment", "ID", "field1", "field1_comment", "field1_unit",],
+        # This one is for 2000 queries: the field1 has the type IGN:1;
+        # The register is fully defined in the field2 as the unit we search...
+        ["circuit", "name", "comment", "ID", "field1", "field1_comment", "field2_unit",],
         ["circuit", "name", "comment", "field2", "field3", "field3_comment", "field3_unit",],
         ["circuit", "name", "comment", "field4", "field5", "field5_comment", "field5_unit",],
         ["circuit", "name", "comment", "field6", "field7", "field7_comment", "field7_unit",],
