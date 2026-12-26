@@ -262,8 +262,8 @@ Note: In case of multiple values, there is 1 value per zone (z1, z2, etc.).
 | months before maintenance         | `a627,c627*,e627`                     |                               | 850
 | maintenance alert                 | `0e20*,8e20`                          |                               | 851
 | Pump PWM                          | `c300`                                |                               | 827
-| Pump PWM max                      | `c928`                                |                               |
-| Pump PWM min                      | `ca28`                                |                               |
+| Pump PWM max                      | `c928`                                |                               | 245
+| Pump PWM min                      | `ca28`                                |                               | 246
 | Pump Delta T speed switch         | `2326,4326,6326*`                     |                               | 239
 | hot water start delay             | `a327,c327*,e327`                     |                               | 252
 | delay before heating mode return  | `a127,c127*,e127`                     |                               | 255
