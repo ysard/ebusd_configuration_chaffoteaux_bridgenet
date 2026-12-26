@@ -209,6 +209,7 @@ Note: In case of multiple values, there is 1 value per zone (z1, z2, etc.).
 | ?                                 | `6b71,6b72,6b73,6b74,6b75,6b76,6b77`  |                               |
 | ?                                 | `6c71,6c72,6c73,6c74,6c75,6c76,6c77`  |                               |
 | target room temp                  | `6996,6a96,6b96,6c96,6d96,6e96,6f96`  |                               |
+| room temp                         | `7118,7218,7318,7418,7518,7618,7718`  |                               |
 | boiler status                     | `c04b`                                | 0x65,0x12 (pump circ?), 0x34 (ask reset after error?)             |
 | heat thermoregulation selection   | `c079,c07a,c07b,c07c,c07d,c07e,c07f`  |                               | 421
 | heat room temp influence          | `c279,c27a,c27b,c27c,c27d,c27e,c27f`  |                               | 424
@@ -217,9 +218,10 @@ Note: In case of multiple values, there is 1 value per zone (z1, z2, etc.).
 | heat water temp out               | `6810`                                |                               | 831
 | heat water temp in                | `6910`                                |                               | 832
 | heat boost time (s)               | `602b`                                |                               | 244
-| flame active                      | `0e11`                                |                               |
 | antifreeze temp [0.2;15]          | `6426`                                |                               |
 | low pressure warning              | `c12a` (unused)                       |                               | 241
+| external temp                     | `7647`                                |                               | 835
+| external temp offset              | `7426`                                |                               | 249
 | **Domestic Hot Water (DHW) related commands**
 | DHW comfort mode            	    | `c028`                                |                               | 250
 | DHW water target temp             | `6126`                                |                               | 200
@@ -228,7 +230,7 @@ Note: In case of multiple values, there is 1 value per zone (z1, z2, etc.).
 | ?                                 | `da46`                                |                               |
 | ?                                 | `dc46`                                |                               |
 | ?                                 | `de46`                                |                               |
-| DHW cleansing function ??         | `0b20`                                |                               |
+| DHW thermal cleansing function    | `0b20` (unused)                       |                               |
 | DHW Celectic status               | `0f20`                                |                               | 256
 | DHW withdrawal                    | `0011`                                |                               |
 | DHW withdrawal flow               | `a012,c012*,e012`                     |                               | 825
@@ -239,13 +241,9 @@ Note: In case of multiple values, there is 1 value per zone (z1, z2, etc.).
 | **Misc**
 | settings change counter           | `d140`                                |                               |
 | boiler life time (minutes)**      | `50d9`                                |                               |
-| ignition cycles                   | `42d8`                                |                               | 813
-| external temp                     | `7647`                                |                               | 835
-| external temp offset              | `7426`                                |                               | 249
-| room temp                         | `7118,7218,7318,7418,7518,7618,7718`  |                               |
 | heating in progress               | `0c19`                                |                               |
+| flame active                      | `0e11`                                |                               |
 | **SAV Menu**                      |                                       |                               |
-| gas valve modulation type         | `????`                                |                               | 221
 | boiler type                       | `c428`                                |                               | 228
 | nominal power                     | `6829`                                |                               | 229
 | maximal DHW power                 | `6229`                                |                               | 232
@@ -280,6 +278,7 @@ Note: In case of multiple values, there is 1 value per zone (z1, z2, etc.).
 | Heating boiler max adj power PCT  | `2629,4629,6629*`                     |                               | 231
 | Ignition delay                    | `a027,c027*,e027`                     |                               | 236
 | Heating post circulation          | `a227,c227*,e227`                     |                               | 237
+| ignition cycles                   | `42d8`                                |                               | 813
 | **Manual control**                |                                       |                               |
 | Manual control activation         | `0c22*,8c22`                          |                               | 260
 | Manual boiler pump control        | `0e22*,8e22`                          |                               | 261
