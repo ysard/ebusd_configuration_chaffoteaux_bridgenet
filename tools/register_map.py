@@ -130,16 +130,13 @@ def load_ebusd_csv(path: Path, delimiter: str = ",") -> dict[int, dict[str, Any]
 
     df = (
         pd.read_csv(
-            path,
+            csv_buffer,
             names=cols,
-            # usecols=cols_filter_callback,
+            usecols=cols_filter_callback,
             comment="#",
             header=None,
             delimiter=delimiter,
         )
-        # Filter after loading (avoid error if columns are missing...); do not use usecols keyword
-        # .loc[:, cols_filter_callback]
-        .loc[:, lambda d: d.columns.map(cols_filter_callback)]
         .dropna(how="all")  # Delete lines where ALL columns are NaN
         .reset_index(drop=True)
         # .astype("string")
