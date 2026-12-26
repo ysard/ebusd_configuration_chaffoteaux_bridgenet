@@ -25,6 +25,7 @@ import html
 import json
 import re
 import sys
+import io
 from collections import Counter
 from pathlib import Path
 import textwrap
@@ -103,7 +104,7 @@ def classify_register(circuit: str, names: set) -> list[str]:
     return categories
 
 
-def load_ebusd_csv(path: Path, delimiter: str = ",") -> dict[int, dict[str, Any]]:
+def load_ebusd_csv(path: Path, delimiter: str = ",", reactivate_comments=True) -> dict[int, dict[str, Any]]:
     """Build a structure defining each register identified in the config file
 
     .. warning:: For multiple field entities, keep in mind that the fields
@@ -111,8 +112,18 @@ def load_ebusd_csv(path: Path, delimiter: str = ",") -> dict[int, dict[str, Any]
         If not, the entities will not be read! `_ffff` syntax is accepted.
 
     :param path: CSV file path
-    :param delimiter: Specific delimiter (default: ',')
+    :key delimiter: Specific delimiter (default: ',')
+    :key reactivate_comments: Reactivate commented lines (starting with #r, #w, etc.).
+        Used to reach extra registers.
     """
+    # Quick fix to reactivate commented lines
+    csv_content = path.read_text(encoding="utf-8")
+    if reactivate_comments:
+        for r in ("r", "w", "b", "g"):
+            csv_content = csv_content.replace(f"#{r}", r)
+    # mem buffer
+    csv_buffer = io.StringIO(csv_content)
+
     cols = [
         'type', 'circuit', 'name', 'comment', 'QQ', 'ZZ', 'PBSB', 'ID',
         'field1', 'field1_part', 'field1_type', 'field1_divider', 'field1_unit', 'field1_comment',
